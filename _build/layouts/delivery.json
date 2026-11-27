@@ -1,0 +1,427 @@
+{
+  "type": "container",
+  "direction": "vertical",
+  "children": [
+    {
+      "type": "container",
+      "direction": "horizontal",
+      "fixed_size": 72,
+      "children": [
+        {
+          "type": "worksheet",
+          "name": "P3 hdr_title",
+          "show_title": false,
+          "fit": "entire",
+          "fixed_size": 822,
+          "style": {
+            "background-color": "#0A3D1F"
+          }
+        },
+        {
+          "type": "paramctrl",
+          "parameter": "p Year Month",
+          "mode": "compact",
+          "fixed_size": 140
+        },
+        {
+          "type": "paramctrl",
+          "parameter": "p Category",
+          "mode": "compact",
+          "fixed_size": 178
+        },
+        {
+          "type": "paramctrl",
+          "parameter": "p Payment Method",
+          "mode": "compact",
+          "fixed_size": 140
+        }
+      ],
+      "style": {
+        "background-color": "#0A3D1F"
+      }
+    },
+    {
+      "type": "container",
+      "direction": "horizontal",
+      "fixed_size": 113,
+      "children": [
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P3 card_ontime",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 258
+            }
+          ],
+          "fixed_size": 262
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P3 card_late",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 248
+            }
+          ],
+          "fixed_size": 252
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P3 card_slight",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 248
+            }
+          ],
+          "fixed_size": 252
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P3 card_sig",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 248
+            }
+          ],
+          "fixed_size": 252
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P3 card_min",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 258
+            }
+          ],
+          "fixed_size": 262
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "direction": "horizontal",
+      "fixed_size": 247,
+      "children": [
+        {
+          "type": "container",
+          "direction": "vertical",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "6"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "text",
+              "runs": [
+                {
+                  "text": "Delivery status by month, share of orders\n",
+                  "bold": true,
+                  "font_size": "10",
+                  "font_color": "#020618",
+                  "font_alignment": "0"
+                },
+                {
+                  "text": "Full months only  ·  one scale from 0 to 100%",
+                  "font_size": "9",
+                  "font_color": "#62748E",
+                  "font_alignment": "0"
+                }
+              ],
+              "fixed_size": 58
+            },
+            {
+              "type": "worksheet",
+              "name": "P3 line_status",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 189
+            }
+          ],
+          "fixed_size": 640
+        },
+        {
+          "type": "container",
+          "direction": "vertical",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "6"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "text",
+              "runs": [
+                {
+                  "text": "Orders by minutes late, 5-minute bands\n",
+                  "bold": true,
+                  "font_size": "10",
+                  "font_color": "#020618",
+                  "font_alignment": "0"
+                },
+                {
+                  "text": "Source minutes late run from -5 to 30; up to 5 minutes counts as on time",
+                  "font_size": "9",
+                  "font_color": "#62748E",
+                  "font_alignment": "0"
+                }
+              ],
+              "fixed_size": 58
+            },
+            {
+              "type": "worksheet",
+              "name": "P3 col_band",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 189
+            }
+          ],
+          "fixed_size": 640
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "direction": "horizontal",
+      "fixed_size": 250,
+      "children": [
+        {
+          "type": "container",
+          "direction": "vertical",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "6"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "text",
+              "runs": [
+                {
+                  "text": "Late share by hour of day\n",
+                  "bold": true,
+                  "font_size": "10",
+                  "font_color": "#020618",
+                  "font_alignment": "0"
+                },
+                {
+                  "text": "Share of orders in each hour delivered more than 5 minutes late; no peak hour",
+                  "font_size": "9",
+                  "font_color": "#62748E",
+                  "font_alignment": "0"
+                }
+              ],
+              "fixed_size": 58
+            },
+            {
+              "type": "worksheet",
+              "name": "P3 col_hour",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 192
+            }
+          ],
+          "fixed_size": 640
+        },
+        {
+          "type": "text",
+          "fixed_size": 640,
+          "runs": [
+            {
+              "text": "What this tells us (all orders)Promise kept: 69.4% arrive within 5 minutes; 30.6% are late by 14.5 min.Delays are short: 21% are 6-15 minutes late, 10% are 16-30 minutes late.No peak hour: the late share stays between 23% and 37% in every hour.Reasons are empty: the only delay reason is 'Traffic', also set on 1,568 on-time orders.Action: size the 5-point late-share lever on page 7.",
+              "font_size": "9",
+              "font_color": "#4A5750"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "direction": "horizontal",
+      "fixed_size": 38,
+      "children": [
+        {
+          "type": "worksheet",
+          "name": "P3 ftr_text",
+          "show_title": false,
+          "fit": "entire",
+          "fixed_size": 580
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "fixed_size": 700,
+          "children": [
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|1 Overview|Overview|0"
+            },
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|2 Sales|Sales|0"
+            },
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|3 Delivery|Delivery|1"
+            },
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|4 Experience|Experience|0"
+            },
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|5 Marketing|Marketing|0"
+            },
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|6 Insights|Insights|0"
+            },
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|7 Forecast|Forecast|0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "style": {
+    "background-color": "#F5F7F1"
+  }
+}

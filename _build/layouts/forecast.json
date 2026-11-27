@@ -1,0 +1,348 @@
+{
+  "type": "container",
+  "direction": "vertical",
+  "children": [
+    {
+      "type": "worksheet",
+      "name": "P7 hdr_title",
+      "show_title": false,
+      "fit": "entire",
+      "fixed_size": 61,
+      "style": {
+        "background-color": "#0A3D1F"
+      }
+    },
+    {
+      "type": "container",
+      "direction": "horizontal",
+      "fixed_size": 124,
+      "children": [
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P7 card_f25",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 258
+            }
+          ],
+          "fixed_size": 262
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P7 card_range",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 248
+            }
+          ],
+          "fixed_size": 252
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P7 card_vs",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 248
+            }
+          ],
+          "fixed_size": 252
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P7 card_bt",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 248
+            }
+          ],
+          "fixed_size": 252
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P7 card_lev",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 258
+            }
+          ],
+          "fixed_size": 262
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "direction": "vertical",
+      "weight": 1,
+      "style": {
+        "background-color": "#FFFFFF",
+        "border-color": "#E2E8F0",
+        "border-style": "solid",
+        "border-width": "1",
+        "margin": "4",
+        "padding": "6"
+      },
+      "corner_radius": 8,
+      "children": [
+        {
+          "type": "text",
+          "runs": [
+            {
+              "text": "Revenue is forecast flat at the last full month's level, ₹ lakh a month\n",
+              "bold": true,
+              "font_size": "10",
+              "font_color": "#020618",
+              "font_alignment": "0"
+            },
+            {
+              "text": "Actual Apr 2023 to Oct 2024, forecast Nov 2024 to Dec 2025, dashed lines = 80% band  ·  partial months left out",
+              "font_size": "9",
+              "font_color": "#62748E",
+              "font_alignment": "0"
+            }
+          ],
+          "fixed_size": 58
+        },
+        {
+          "type": "worksheet",
+          "name": "P7 line_forecast",
+          "show_title": false,
+          "fit": "entire",
+          "weight": 1,
+          "fixed_size": 179
+        }
+      ],
+      "fixed_size": 237
+    },
+    {
+      "type": "container",
+      "direction": "horizontal",
+      "fixed_size": 260,
+      "children": [
+        {
+          "type": "container",
+          "direction": "vertical",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "6"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "text",
+              "runs": [
+                {
+                  "text": "Late deliveries and low ratings are the biggest levers\n",
+                  "bold": true,
+                  "font_size": "10",
+                  "font_color": "#020618",
+                  "font_alignment": "0"
+                },
+                {
+                  "text": "Annual value, ₹ lakh  ·  the label names the value type (combined scenario: see card)",
+                  "font_size": "9",
+                  "font_color": "#62748E",
+                  "font_alignment": "0"
+                }
+              ],
+              "fixed_size": 58
+            },
+            {
+              "type": "worksheet",
+              "name": "P7 bar_levers",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 202
+            }
+          ],
+          "fixed_size": 714
+        },
+        {
+          "type": "text",
+          "fixed_size": 566,
+          "runs": [
+            {
+              "text": "Levers and their assumptions (all data)1. Late deliveries -5 points: ₹2.64 L of revenue no longer at risk (low confidence).2. Low ratings -5 points: ₹2.31 L no longer at risk (low confidence).3. Shift 20% of App spend to Email: ₹67,456 more attributed revenue.4. Stock damage -0.5 points: ₹43,325 of stock saved at list price.Both cuts together: ₹5.12 L of revenue no longer at risk, one scenario on late-or-low-rated orders (the card above); levers 1 and 2 are its parts.Read with care: delay and rating are not linked here, exposure is not lost revenue, and the value types of levers 1-4 are not additive.",
+              "font_size": "9",
+              "font_color": "#4A5750"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "direction": "horizontal",
+      "fixed_size": 38,
+      "children": [
+        {
+          "type": "worksheet",
+          "name": "P7 ftr_text",
+          "show_title": false,
+          "fit": "entire",
+          "fixed_size": 580
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "fixed_size": 700,
+          "children": [
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|1 Overview|Overview|0"
+            },
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|2 Sales|Sales|0"
+            },
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|3 Delivery|Delivery|0"
+            },
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|4 Experience|Experience|0"
+            },
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|5 Marketing|Marketing|0"
+            },
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|6 Insights|Insights|0"
+            },
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|7 Forecast|Forecast|1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "style": {
+    "background-color": "#F5F7F1"
+  }
+}

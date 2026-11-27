@@ -1,0 +1,347 @@
+{
+  "type": "container",
+  "direction": "vertical",
+  "children": [
+    {
+      "type": "container",
+      "direction": "horizontal",
+      "fixed_size": 67,
+      "children": [
+        {
+          "type": "worksheet",
+          "name": "P9 hdr_title",
+          "show_title": false,
+          "fit": "entire",
+          "fixed_size": 1102,
+          "style": {
+            "background-color": "#0A3D1F"
+          }
+        },
+        {
+          "type": "text",
+          "fixed_size": 178,
+          "text": "NAV|5 Marketing|Back|0"
+        }
+      ],
+      "style": {
+        "background-color": "#0A3D1F"
+      }
+    },
+    {
+      "type": "container",
+      "direction": "horizontal",
+      "fixed_size": 118,
+      "children": [
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P9 card_spend",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 258
+            }
+          ],
+          "fixed_size": 262
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P9 card_mrev",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 248
+            }
+          ],
+          "fixed_size": 252
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P9 card_roas",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 248
+            }
+          ],
+          "fixed_size": 252
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P9 card_ctr",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 248
+            }
+          ],
+          "fixed_size": 252
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P9 card_conv",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 258
+            }
+          ],
+          "fixed_size": 262
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "direction": "horizontal",
+      "fixed_size": 191,
+      "children": [
+        {
+          "type": "container",
+          "direction": "vertical",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "6"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "text",
+              "runs": [
+                {
+                  "text": "ROAS by channel\n",
+                  "bold": true,
+                  "font_size": "10",
+                  "font_color": "#020618",
+                  "font_alignment": "0"
+                },
+                {
+                  "text": "This campaign only",
+                  "font_size": "9",
+                  "font_color": "#62748E",
+                  "font_alignment": "0"
+                }
+              ],
+              "fixed_size": 58
+            },
+            {
+              "type": "worksheet",
+              "name": "P9 bar_camp_channel",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 133
+            }
+          ],
+          "fixed_size": 640
+        },
+        {
+          "type": "container",
+          "direction": "vertical",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "6"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "text",
+              "runs": [
+                {
+                  "text": "ROAS by target audience\n",
+                  "bold": true,
+                  "font_size": "10",
+                  "font_color": "#020618",
+                  "font_alignment": "0"
+                },
+                {
+                  "text": "This campaign only",
+                  "font_size": "9",
+                  "font_color": "#62748E",
+                  "font_alignment": "0"
+                }
+              ],
+              "fixed_size": 58
+            },
+            {
+              "type": "worksheet",
+              "name": "P9 bar_camp_aud",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 133
+            }
+          ],
+          "fixed_size": 640
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "direction": "vertical",
+      "weight": 1,
+      "style": {
+        "background-color": "#FFFFFF",
+        "border-color": "#E2E8F0",
+        "border-style": "solid",
+        "border-width": "1",
+        "margin": "4",
+        "padding": "6"
+      },
+      "corner_radius": 8,
+      "children": [
+        {
+          "type": "text",
+          "runs": [
+            {
+              "text": "Spend and attributed revenue by month, ₹ lakh\n",
+              "bold": true,
+              "font_size": "10",
+              "font_color": "#020618",
+              "font_alignment": "0"
+            },
+            {
+              "text": "Full months only; same unit and scale for both lines",
+              "font_size": "9",
+              "font_color": "#62748E",
+              "font_alignment": "0"
+            }
+          ],
+          "fixed_size": 58
+        },
+        {
+          "type": "worksheet",
+          "name": "P9 line_camp_month",
+          "show_title": false,
+          "fit": "entire",
+          "weight": 1,
+          "fixed_size": 248
+        }
+      ],
+      "fixed_size": 306
+    },
+    {
+      "type": "worksheet",
+      "name": "P9 ftr_text",
+      "show_title": false,
+      "fit": "entire",
+      "fixed_size": 38
+    }
+  ],
+  "style": {
+    "background-color": "#F5F7F1"
+  }
+}

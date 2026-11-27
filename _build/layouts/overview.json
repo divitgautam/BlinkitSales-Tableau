@@ -1,0 +1,436 @@
+{
+  "type": "container",
+  "direction": "vertical",
+  "children": [
+    {
+      "type": "container",
+      "direction": "horizontal",
+      "fixed_size": 72,
+      "children": [
+        {
+          "type": "worksheet",
+          "name": "P1 hdr_title",
+          "show_title": false,
+          "fit": "entire",
+          "fixed_size": 822,
+          "style": {
+            "background-color": "#0A3D1F"
+          }
+        },
+        {
+          "type": "paramctrl",
+          "parameter": "p Year Month",
+          "mode": "compact",
+          "fixed_size": 140
+        },
+        {
+          "type": "paramctrl",
+          "parameter": "p Category",
+          "mode": "compact",
+          "fixed_size": 178
+        },
+        {
+          "type": "paramctrl",
+          "parameter": "p Payment Method",
+          "mode": "compact",
+          "fixed_size": 140
+        }
+      ],
+      "style": {
+        "background-color": "#0A3D1F"
+      }
+    },
+    {
+      "type": "container",
+      "direction": "horizontal",
+      "fixed_size": 113,
+      "children": [
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P1 card_rev",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 216
+            }
+          ],
+          "fixed_size": 220
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P1 card_orders",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 206
+            }
+          ],
+          "fixed_size": 210
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P1 card_aov",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 206
+            }
+          ],
+          "fixed_size": 210
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P1 card_ontime",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 206
+            }
+          ],
+          "fixed_size": 210
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P1 card_rating",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 206
+            }
+          ],
+          "fixed_size": 210
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P1 card_rar",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 216
+            }
+          ],
+          "fixed_size": 220
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "direction": "horizontal",
+      "fixed_size": 497,
+      "children": [
+        {
+          "type": "container",
+          "direction": "vertical",
+          "fixed_size": 782,
+          "children": [
+            {
+              "type": "container",
+              "direction": "vertical",
+              "weight": 1,
+              "style": {
+                "background-color": "#FFFFFF",
+                "border-color": "#E2E8F0",
+                "border-style": "solid",
+                "border-width": "1",
+                "margin": "4",
+                "padding": "6"
+              },
+              "corner_radius": 8,
+              "children": [
+                {
+                  "type": "worksheet",
+                  "name": "P1 line_rev title",
+                  "show_title": false,
+                  "fit": "entire",
+                  "fixed_size": 58
+                },
+                {
+                  "type": "worksheet",
+                  "name": "P1 line_rev",
+                  "show_title": false,
+                  "fit": "entire",
+                  "weight": 1,
+                  "fixed_size": 203
+                }
+              ],
+              "fixed_size": 261
+            },
+            {
+              "type": "container",
+              "direction": "vertical",
+              "weight": 1,
+              "style": {
+                "background-color": "#FFFFFF",
+                "border-color": "#E2E8F0",
+                "border-style": "solid",
+                "border-width": "1",
+                "margin": "4",
+                "padding": "6"
+              },
+              "corner_radius": 8,
+              "children": [
+                {
+                  "type": "text",
+                  "runs": [
+                    {
+                      "text": "Revenue by order experience, ₹ lakh\n",
+                      "bold": true,
+                      "font_size": "10",
+                      "font_color": "#020618",
+                      "font_alignment": "0"
+                    },
+                    {
+                      "text": "Poor experience = late (over 5 minutes) or rated 1-2 stars; the first three bars are at risk",
+                      "font_size": "9",
+                      "font_color": "#62748E",
+                      "font_alignment": "0"
+                    }
+                  ],
+                  "fixed_size": 58
+                },
+                {
+                  "type": "worksheet",
+                  "name": "P1 bar_exp",
+                  "show_title": false,
+                  "fit": "entire",
+                  "weight": 1,
+                  "fixed_size": 178
+                }
+              ],
+              "fixed_size": 236
+            }
+          ]
+        },
+        {
+          "type": "container",
+          "direction": "vertical",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "6"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "text",
+              "runs": [
+                {
+                  "text": "Line value by category, ₹ lakh\n",
+                  "bold": true,
+                  "font_size": "10",
+                  "font_color": "#020618",
+                  "font_alignment": "0"
+                },
+                {
+                  "text": "Item lines only; hover for detail, right-click to drill through",
+                  "font_size": "9",
+                  "font_color": "#62748E",
+                  "font_alignment": "0"
+                }
+              ],
+              "fixed_size": 58
+            },
+            {
+              "type": "worksheet",
+              "name": "P1 bar_cat",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 439
+            }
+          ],
+          "fixed_size": 498
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "direction": "horizontal",
+      "fixed_size": 38,
+      "children": [
+        {
+          "type": "worksheet",
+          "name": "P1 ftr_text",
+          "show_title": false,
+          "fit": "entire",
+          "fixed_size": 580
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "fixed_size": 700,
+          "children": [
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|1 Overview|Overview|1"
+            },
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|2 Sales|Sales|0"
+            },
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|3 Delivery|Delivery|0"
+            },
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|4 Experience|Experience|0"
+            },
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|5 Marketing|Marketing|0"
+            },
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|6 Insights|Insights|0"
+            },
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|7 Forecast|Forecast|0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "style": {
+    "background-color": "#F5F7F1"
+  }
+}

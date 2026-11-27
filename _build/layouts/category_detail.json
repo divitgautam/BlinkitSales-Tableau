@@ -1,0 +1,347 @@
+{
+  "type": "container",
+  "direction": "vertical",
+  "children": [
+    {
+      "type": "container",
+      "direction": "horizontal",
+      "fixed_size": 67,
+      "children": [
+        {
+          "type": "worksheet",
+          "name": "P8 hdr_title",
+          "show_title": false,
+          "fit": "entire",
+          "fixed_size": 1102,
+          "style": {
+            "background-color": "#0A3D1F"
+          }
+        },
+        {
+          "type": "text",
+          "fixed_size": 178,
+          "text": "NAV|1 Overview|Back|0"
+        }
+      ],
+      "style": {
+        "background-color": "#0A3D1F"
+      }
+    },
+    {
+      "type": "container",
+      "direction": "horizontal",
+      "fixed_size": 118,
+      "children": [
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P8 card_lv",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 258
+            }
+          ],
+          "fixed_size": 262
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P8 card_orders",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 248
+            }
+          ],
+          "fixed_size": 252
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P8 card_ontime",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 248
+            }
+          ],
+          "fixed_size": 252
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P8 card_rating",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 248
+            }
+          ],
+          "fixed_size": 252
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "2"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "empty",
+              "fixed_size": 4,
+              "style": {
+                "background-color": "#0C831F"
+              }
+            },
+            {
+              "type": "worksheet",
+              "name": "P8 card_margin",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 258
+            }
+          ],
+          "fixed_size": 262
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "direction": "horizontal",
+      "fixed_size": 191,
+      "children": [
+        {
+          "type": "container",
+          "direction": "vertical",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "6"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "text",
+              "runs": [
+                {
+                  "text": "Line value by month, ₹ lakh\n",
+                  "bold": true,
+                  "font_size": "10",
+                  "font_color": "#020618",
+                  "font_alignment": "0"
+                },
+                {
+                  "text": "Full months only",
+                  "font_size": "9",
+                  "font_color": "#62748E",
+                  "font_alignment": "0"
+                }
+              ],
+              "fixed_size": 58
+            },
+            {
+              "type": "worksheet",
+              "name": "P8 col_cat_month",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 133
+            }
+          ],
+          "fixed_size": 640
+        },
+        {
+          "type": "container",
+          "direction": "vertical",
+          "weight": 1,
+          "style": {
+            "background-color": "#FFFFFF",
+            "border-color": "#E2E8F0",
+            "border-style": "solid",
+            "border-width": "1",
+            "margin": "4",
+            "padding": "6"
+          },
+          "corner_radius": 8,
+          "children": [
+            {
+              "type": "text",
+              "runs": [
+                {
+                  "text": "Orders by delivery status\n",
+                  "bold": true,
+                  "font_size": "10",
+                  "font_color": "#020618",
+                  "font_alignment": "0"
+                },
+                {
+                  "text": "Orders containing this category",
+                  "font_size": "9",
+                  "font_color": "#62748E",
+                  "font_alignment": "0"
+                }
+              ],
+              "fixed_size": 58
+            },
+            {
+              "type": "worksheet",
+              "name": "P8 bar_cat_status",
+              "show_title": false,
+              "fit": "entire",
+              "weight": 1,
+              "fixed_size": 133
+            }
+          ],
+          "fixed_size": 640
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "direction": "vertical",
+      "weight": 1,
+      "style": {
+        "background-color": "#FFFFFF",
+        "border-color": "#E2E8F0",
+        "border-style": "solid",
+        "border-width": "1",
+        "margin": "4",
+        "padding": "6"
+      },
+      "corner_radius": 8,
+      "children": [
+        {
+          "type": "text",
+          "runs": [
+            {
+              "text": "Top 8 products in the category\n",
+              "bold": true,
+              "font_size": "10",
+              "font_color": "#020618",
+              "font_alignment": "0"
+            },
+            {
+              "text": "By line value",
+              "font_size": "9",
+              "font_color": "#62748E",
+              "font_alignment": "0"
+            }
+          ],
+          "fixed_size": 58
+        },
+        {
+          "type": "worksheet",
+          "name": "P8 tbl_products",
+          "show_title": false,
+          "fit": "entire",
+          "weight": 1,
+          "fixed_size": 248
+        }
+      ],
+      "fixed_size": 306
+    },
+    {
+      "type": "worksheet",
+      "name": "P8 ftr_text",
+      "show_title": false,
+      "fit": "entire",
+      "fixed_size": 38
+    }
+  ],
+  "style": {
+    "background-color": "#F5F7F1"
+  }
+}

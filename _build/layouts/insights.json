@@ -1,0 +1,104 @@
+{
+  "type": "container",
+  "direction": "vertical",
+  "children": [
+    {
+      "type": "worksheet",
+      "name": "P6 hdr_title",
+      "show_title": false,
+      "fit": "entire",
+      "fixed_size": 61,
+      "style": {
+        "background-color": "#0A3D1F"
+      }
+    },
+    {
+      "type": "container",
+      "direction": "horizontal",
+      "fixed_size": 621,
+      "children": [
+        {
+          "type": "text",
+          "fixed_size": 640,
+          "runs": [
+            {
+              "text": "Five findings and the next step1. Sales are flat. ₹1.10 Cr from 5,000 orders, about 255 a month; full months run ₹5.05 L to ₹6.23 L and Apr to Oct 2024 sits 4.5% below 2023.2. Categories are evenly spread. Dairy & Breakfast leads with 12.9% of line value and the top 3 hold 36%; the smallest, Instant & Frozen Food, has 6.2%.3. One delivery in three misses the promise. 30.6% of orders are more than 5 minutes late, by 14.5 minutes on average; 69.4% arrive on time.4. Late delivery does not move the rating. Late orders average 3.37 stars against 3.33 on time, yet ₹50.42 L (46% of revenue) sits in poor-experience orders: 53% late only, 33% low rating only, 14% both.5. Channels return almost the same. Portfolio ROAS is 1.97x; Email 2.05x to App 1.92x, a gap of +0.05 to +0.21x (bootstrap 95%). Attributed revenue is 2.9x order revenue, so it cannot be tied to orders.Do next. Cut late deliveries by 5 points first (₹2.64 L a year of revenue no longer exposed), then test the Email shift (page 7).",
+              "font_size": "9",
+              "font_color": "#4A5750"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "fixed_size": 640,
+          "runs": [
+            {
+              "text": "Data notes and definitionsSynthetic data. Flat distributions, 25 feedback sentences, one item per order: read patterns as illustrations, not Blinkit's real performance.Revenue vs line value. Revenue is the order total (₹1.10 Cr). Item lines (quantity x unit price) total ₹49.72 L and match the order total on 1 of 5,000 orders, so categories use line value.Partial months. Mar 2023 (120 orders) and Nov 2024 (30 orders) are left out of trends, YoY and the forecast.Delivery. Minutes late are measured against the promise; On Time allows up to 5 minutes late; the only delay reason is Traffic.Customers. 2,172 of 2,500 customers order; stored lifetime orders and registration dates are unreliable, so customer metrics come from orders.Marketing. ROAS is recomputed as revenue / spend because the stored ROAS does not match; marketing has no key to orders.Inventory. The monthly file is used (the daily file shows a 54% damage rate); there are no stock levels, so only the damage rate is reported.Privacy and currency. Name, email, phone and address were dropped before loading. Currency is assumed to be INR.Forecast. A naive level model chosen by rolling backtest (MAPE 2.8%), 80% band ±5.0% a month: a baseline, not a prediction.",
+              "font_size": "9",
+              "font_color": "#4A5750"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "direction": "horizontal",
+      "fixed_size": 38,
+      "children": [
+        {
+          "type": "worksheet",
+          "name": "P6 ftr_text",
+          "show_title": false,
+          "fit": "entire",
+          "fixed_size": 580
+        },
+        {
+          "type": "container",
+          "direction": "horizontal",
+          "fixed_size": 700,
+          "children": [
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|1 Overview|Overview|0"
+            },
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|2 Sales|Sales|0"
+            },
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|3 Delivery|Delivery|0"
+            },
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|4 Experience|Experience|0"
+            },
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|5 Marketing|Marketing|0"
+            },
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|6 Insights|Insights|1"
+            },
+            {
+              "type": "text",
+              "fixed_size": 100,
+              "text": "NAV|7 Forecast|Forecast|0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "style": {
+    "background-color": "#F5F7F1"
+  }
+}
