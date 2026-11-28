@@ -10,8 +10,8 @@
 
 Upload as one multi-image post. If you want fewer images, keep 1, 2, 3 and 6.
 
-Repos: https://github.com/divitgautam/BlinkitSales-Tableau and https://github.com/divitgautam/bi-migration-mcp
-(not public yet: create them before posting). About 1,900 characters, under LinkedIn's 3,000 limit; check the count
+Repo: https://github.com/divitgautam/BlinkitSales-Tableau (public). The tool itself, bi-migration-mcp, is a private
+repo, so the post names it without a link. About 1,900 characters, under LinkedIn's 3,000 limit; check the count
 before posting.
 
 ---

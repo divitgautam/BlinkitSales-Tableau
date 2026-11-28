@@ -47,7 +47,7 @@ def approach():
             "not ₹66.60 L); DAX BLANK acts as 0 in comparisons;\na title measure must ignore the chart's own filter "
             "(46% of revenue at risk, not 100%); constant text fields land on the Text shelf as ATTR.",
             fontsize=10.5, color=MUTED, va="top", linespacing=1.5)
-    ax.text(0.03, 0.05, "github.com/divitgautam/bi-migration-mcp  ·  data: public Kaggle Blinkit dataset (synthetic, "
+    ax.text(0.03, 0.05, "github.com/divitgautam/BlinkitSales-Tableau  ·  data: public Kaggle Blinkit dataset (synthetic, "
             "illustrative)", fontsize=9.5, color=MUTED)
     fig.savefig(DOCS / "approach.png", facecolor=BG)
     plt.close(fig)
