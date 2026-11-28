@@ -23,3 +23,6 @@ Logs/
 
 # Session handoff notes (local only)
 docs/HANDOFF.md
+
+# Guide build intermediate (local file paths)
+docs/guide/
