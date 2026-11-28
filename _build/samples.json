@@ -109,8 +109,6 @@
   "Δ Revenue at Risk · #C0392B": "▲ 2.3% Oct 24 vs Oct 23",
   "Δ Avg Rating · #C0392B": "▼ 0.01 Oct 24 vs Oct 23",
   "Δ Revenue · #C0392B": "▼ 7.0% Oct 24 vs Oct 23",
-  "Footer Text (line 1)": "Blinkit sales (Kaggle, synthetic) · Mar 2023 to",
-  "Footer Text (line 2)": "Nov 2024 · INR assumed · refreshed 28 Nov 2026",
   "Δ Line Value · #C0392B": "▼ 3.0% Oct 24 vs Oct 23",
   "Δ Avg Margin % · #46525F": "● 0.0 pp Oct 24 vs Oct 23",
   "Δ Revenue per Customer · #C0392B": "▼ 5.5% Oct 24 vs Oct 23",
@@ -128,12 +126,7 @@
   "Δ Impressions · #C0392B": "▼ 1.6% Oct 24 vs Oct 23",
   "Δ Marketing Revenue · #1E7F4B": "▲ 1.4% Oct 24 vs Oct 23",
   "Δ ROAS · #1E7F4B": "▲ 5.3% Oct 24 vs Oct 23",
-  "Δ Marketing Spend · #46525F": "▼ 3.8% Oct 24 vs Oct 23",
-  "Δ Backtest · #46525F": "Within the 5% target",
   "Δ F25 Revenue · #C0392B": "▼ 3.1% vs last 12 months",
-  "Δ Lever Exposure · #46525F": "7.7% of 12-mo revenue ₹66.60 L",
-  "Δ F25 Range · #46525F": "Last 12 months inside range",
-  "Δ F25 vs LTM · #46525F": "-₹2.07 L vs ₹66.60 L (12 mo)",
   "Δ Conversion Rate · #C0392B": "▼ 0.6 pp Oct 24 vs Oct 23",
   "Δ CTR · #1E7F4B": "▲ 0.6 pp Oct 24 vs Oct 23"
 }

@@ -12,28 +12,28 @@
           "name": "P5 hdr_title",
           "show_title": false,
           "fit": "entire",
-          "fixed_size": 832,
+          "fixed_size": 731,
           "style": {
             "background-color": "#0A3D1F"
           }
         },
         {
           "type": "paramctrl",
-          "parameter": "p Channel",
-          "mode": "compact",
-          "fixed_size": 140
-        },
-        {
-          "type": "paramctrl",
-          "parameter": "p Target Audience",
-          "mode": "compact",
-          "fixed_size": 158
-        },
-        {
-          "type": "paramctrl",
-          "parameter": "p Year Month",
+          "parameter": "Select Channel",
           "mode": "compact",
           "fixed_size": 150
+        },
+        {
+          "type": "paramctrl",
+          "parameter": "Select Target Audience",
+          "mode": "compact",
+          "fixed_size": 222
+        },
+        {
+          "type": "paramctrl",
+          "parameter": "Select Year Month",
+          "mode": "compact",
+          "fixed_size": 177
         }
       ],
       "style": {
@@ -242,7 +242,7 @@
     {
       "type": "container",
       "direction": "horizontal",
-      "fixed_size": 301,
+      "fixed_size": 283,
       "children": [
         {
           "type": "container",
@@ -265,13 +265,13 @@
                   "text": "ROAS by channel\n",
                   "bold": true,
                   "font_size": "10",
-                  "font_color": "#020618",
+                  "font_color": "#13241A",
                   "font_alignment": "0"
                 },
                 {
                   "text": "Revenue per ₹1 spent; hover for CTR and spend",
-                  "font_size": "9",
-                  "font_color": "#62748E",
+                  "font_size": "7",
+                  "font_color": "#4A5750",
                   "font_alignment": "0"
                 }
               ],
@@ -283,7 +283,7 @@
               "show_title": false,
               "fit": "entire",
               "weight": 1,
-              "fixed_size": 243
+              "fixed_size": 225
             }
           ],
           "fixed_size": 392
@@ -309,13 +309,13 @@
                   "text": "ROAS by channel and audience\n",
                   "bold": true,
                   "font_size": "10",
-                  "font_color": "#020618",
+                  "font_color": "#13241A",
                   "font_alignment": "0"
                 },
                 {
                   "text": "Darker = higher ROAS; Everyone = campaigns aimed at all users",
-                  "font_size": "9",
-                  "font_color": "#62748E",
+                  "font_size": "7",
+                  "font_color": "#4A5750",
                   "font_alignment": "0"
                 }
               ],
@@ -327,7 +327,7 @@
               "show_title": false,
               "fit": "entire",
               "weight": 1,
-              "fixed_size": 243
+              "fixed_size": 225
             }
           ],
           "fixed_size": 462
@@ -352,8 +352,8 @@
                 {
                   "text": "ROAS by campaign, right-click to drill through",
                   "bold": true,
-                  "font_size": "10",
-                  "font_color": "#020618",
+                  "font_size": "7",
+                  "font_color": "#13241A",
                   "font_alignment": "0"
                 }
               ],
@@ -365,7 +365,7 @@
               "show_title": false,
               "fit": "entire",
               "weight": 1,
-              "fixed_size": 261
+              "fixed_size": 243
             }
           ],
           "fixed_size": 426
@@ -398,13 +398,13 @@
                   "text": "Marketing spend by month, ₹ lakh\n",
                   "bold": true,
                   "font_size": "10",
-                  "font_color": "#020618",
+                  "font_color": "#13241A",
                   "font_alignment": "0"
                 },
                 {
                   "text": "Full months only; own scale, axis not from zero (no dual axis)",
                   "font_size": "9",
-                  "font_color": "#62748E",
+                  "font_color": "#4A5750",
                   "font_alignment": "0"
                 }
               ],
@@ -442,13 +442,13 @@
                   "text": "Attributed revenue by month, ₹ lakh\n",
                   "bold": true,
                   "font_size": "10",
-                  "font_color": "#020618",
+                  "font_color": "#13241A",
                   "font_alignment": "0"
                 },
                 {
                   "text": "Full months only; own scale, axis not from zero",
                   "font_size": "9",
-                  "font_color": "#62748E",
+                  "font_color": "#4A5750",
                   "font_alignment": "0"
                 }
               ],
@@ -470,53 +470,58 @@
     {
       "type": "container",
       "direction": "horizontal",
-      "fixed_size": 38,
+      "fixed_size": 56,
       "children": [
         {
-          "type": "worksheet",
-          "name": "P5 ftr_text",
-          "show_title": false,
-          "fit": "entire",
-          "fixed_size": 580
+          "type": "text",
+          "fixed_size": 454,
+          "runs": [
+            {
+              "text": "Blinkit sales (Kaggle, synthetic) · Mar 2023 to Nov 2024 · INR assumed · refreshed 28 Nov 2026",
+              "font_size": "8",
+              "font_color": "#4A5750",
+              "font_alignment": "0"
+            }
+          ]
         },
         {
           "type": "container",
           "direction": "horizontal",
-          "fixed_size": 700,
+          "fixed_size": 826,
           "children": [
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|1 Overview|Overview|0"
             },
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|2 Sales|Sales|0"
             },
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|3 Delivery|Delivery|0"
             },
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|4 Experience|Experience|0"
             },
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|5 Marketing|Marketing|1"
             },
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|6 Insights|Insights|0"
             },
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|7 Forecast|Forecast|0"
             }
           ]

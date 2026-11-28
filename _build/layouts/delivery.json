@@ -12,28 +12,28 @@
           "name": "P3 hdr_title",
           "show_title": false,
           "fit": "entire",
-          "fixed_size": 822,
+          "fixed_size": 712,
           "style": {
             "background-color": "#0A3D1F"
           }
         },
         {
           "type": "paramctrl",
-          "parameter": "p Year Month",
+          "parameter": "Select Year Month",
           "mode": "compact",
-          "fixed_size": 140
+          "fixed_size": 177
         },
         {
           "type": "paramctrl",
-          "parameter": "p Category",
+          "parameter": "Select Category",
           "mode": "compact",
           "fixed_size": 178
         },
         {
           "type": "paramctrl",
-          "parameter": "p Payment Method",
+          "parameter": "Select Payment Method",
           "mode": "compact",
-          "fixed_size": 140
+          "fixed_size": 213
         }
       ],
       "style": {
@@ -233,17 +233,38 @@
                   "text": "Delivery status by month, share of orders\n",
                   "bold": true,
                   "font_size": "10",
-                  "font_color": "#020618",
+                  "font_color": "#13241A",
                   "font_alignment": "0"
                 },
                 {
                   "text": "Full months only  ·  one scale from 0 to 100%",
                   "font_size": "9",
-                  "font_color": "#62748E",
+                  "font_color": "#4A5750",
+                  "font_alignment": "0"
+                },
+                {
+                  "text": "\n— On time",
+                  "bold": true,
+                  "font_size": "8",
+                  "font_color": "#0C831F",
+                  "font_alignment": "0"
+                },
+                {
+                  "text": "    — Slightly delayed",
+                  "bold": true,
+                  "font_size": "8",
+                  "font_color": "#B98300",
+                  "font_alignment": "0"
+                },
+                {
+                  "text": "    — Significantly delayed",
+                  "bold": true,
+                  "font_size": "8",
+                  "font_color": "#C0392B",
                   "font_alignment": "0"
                 }
               ],
-              "fixed_size": 58
+              "fixed_size": 74
             },
             {
               "type": "worksheet",
@@ -251,7 +272,7 @@
               "show_title": false,
               "fit": "entire",
               "weight": 1,
-              "fixed_size": 189
+              "fixed_size": 173
             }
           ],
           "fixed_size": 640
@@ -277,13 +298,13 @@
                   "text": "Orders by minutes late, 5-minute bands\n",
                   "bold": true,
                   "font_size": "10",
-                  "font_color": "#020618",
+                  "font_color": "#13241A",
                   "font_alignment": "0"
                 },
                 {
                   "text": "Source minutes late run from -5 to 30; up to 5 minutes counts as on time",
-                  "font_size": "9",
-                  "font_color": "#62748E",
+                  "font_size": "8",
+                  "font_color": "#4A5750",
                   "font_alignment": "0"
                 }
               ],
@@ -305,7 +326,7 @@
     {
       "type": "container",
       "direction": "horizontal",
-      "fixed_size": 250,
+      "fixed_size": 232,
       "children": [
         {
           "type": "container",
@@ -328,13 +349,13 @@
                   "text": "Late share by hour of day\n",
                   "bold": true,
                   "font_size": "10",
-                  "font_color": "#020618",
+                  "font_color": "#13241A",
                   "font_alignment": "0"
                 },
                 {
                   "text": "Share of orders in each hour delivered more than 5 minutes late; no peak hour",
-                  "font_size": "9",
-                  "font_color": "#62748E",
+                  "font_size": "7",
+                  "font_color": "#4A5750",
                   "font_alignment": "0"
                 }
               ],
@@ -346,7 +367,7 @@
               "show_title": false,
               "fit": "entire",
               "weight": 1,
-              "fixed_size": 192
+              "fixed_size": 174
             }
           ],
           "fixed_size": 640
@@ -356,9 +377,10 @@
           "fixed_size": 640,
           "runs": [
             {
-              "text": "What this tells us (all orders)Promise kept: 69.4% arrive within 5 minutes; 30.6% are late by 14.5 min.Delays are short: 21% are 6-15 minutes late, 10% are 16-30 minutes late.No peak hour: the late share stays between 23% and 37% in every hour.Reasons are empty: the only delay reason is 'Traffic', also set on 1,568 on-time orders.Action: size the 5-point late-share lever on page 7.",
-              "font_size": "9",
-              "font_color": "#4A5750"
+              "text": "What this tells us (all orders)\nPromise kept: 69.4% arrive within 5 minutes; 30.6% are late by 14.5 min.\n\nDelays are short: 21% are 6-15 minutes late, 10% are 16-30 minutes late.\n\nNo peak hour: the late share stays between 23% and 37% in every hour.\n\nReasons are empty: the only delay reason is 'Traffic', also set on 1,568 on-time orders.\n\nAction: size the 5-point late-share lever on page 7.",
+              "font_size": "7",
+              "font_color": "#4A5750",
+              "font_alignment": "0"
             }
           ]
         }
@@ -367,53 +389,58 @@
     {
       "type": "container",
       "direction": "horizontal",
-      "fixed_size": 38,
+      "fixed_size": 56,
       "children": [
         {
-          "type": "worksheet",
-          "name": "P3 ftr_text",
-          "show_title": false,
-          "fit": "entire",
-          "fixed_size": 580
+          "type": "text",
+          "fixed_size": 454,
+          "runs": [
+            {
+              "text": "Blinkit sales (Kaggle, synthetic) · Mar 2023 to Nov 2024 · INR assumed · refreshed 28 Nov 2026",
+              "font_size": "8",
+              "font_color": "#4A5750",
+              "font_alignment": "0"
+            }
+          ]
         },
         {
           "type": "container",
           "direction": "horizontal",
-          "fixed_size": 700,
+          "fixed_size": 826,
           "children": [
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|1 Overview|Overview|0"
             },
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|2 Sales|Sales|0"
             },
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|3 Delivery|Delivery|1"
             },
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|4 Experience|Experience|0"
             },
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|5 Marketing|Marketing|0"
             },
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|6 Insights|Insights|0"
             },
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|7 Forecast|Forecast|0"
             }
           ]

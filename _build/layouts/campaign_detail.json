@@ -220,13 +220,13 @@
                   "text": "ROAS by channel\n",
                   "bold": true,
                   "font_size": "10",
-                  "font_color": "#020618",
+                  "font_color": "#13241A",
                   "font_alignment": "0"
                 },
                 {
                   "text": "This campaign only",
                   "font_size": "9",
-                  "font_color": "#62748E",
+                  "font_color": "#4A5750",
                   "font_alignment": "0"
                 }
               ],
@@ -264,13 +264,13 @@
                   "text": "ROAS by target audience\n",
                   "bold": true,
                   "font_size": "10",
-                  "font_color": "#020618",
+                  "font_color": "#13241A",
                   "font_alignment": "0"
                 },
                 {
                   "text": "This campaign only",
                   "font_size": "9",
-                  "font_color": "#62748E",
+                  "font_color": "#4A5750",
                   "font_alignment": "0"
                 }
               ],
@@ -310,17 +310,31 @@
               "text": "Spend and attributed revenue by month, ₹ lakh\n",
               "bold": true,
               "font_size": "10",
-              "font_color": "#020618",
+              "font_color": "#13241A",
               "font_alignment": "0"
             },
             {
               "text": "Full months only; same unit and scale for both lines",
               "font_size": "9",
-              "font_color": "#62748E",
+              "font_color": "#4A5750",
+              "font_alignment": "0"
+            },
+            {
+              "text": "\n— Spend",
+              "bold": true,
+              "font_size": "8",
+              "font_color": "#0C831F",
+              "font_alignment": "0"
+            },
+            {
+              "text": "    — Attributed revenue",
+              "bold": true,
+              "font_size": "8",
+              "font_color": "#B98300",
               "font_alignment": "0"
             }
           ],
-          "fixed_size": 58
+          "fixed_size": 74
         },
         {
           "type": "worksheet",
@@ -328,17 +342,22 @@
           "show_title": false,
           "fit": "entire",
           "weight": 1,
-          "fixed_size": 248
+          "fixed_size": 232
         }
       ],
       "fixed_size": 306
     },
     {
-      "type": "worksheet",
-      "name": "P9 ftr_text",
-      "show_title": false,
-      "fit": "entire",
-      "fixed_size": 38
+      "type": "text",
+      "fixed_size": 38,
+      "runs": [
+        {
+          "text": "Blinkit sales (Kaggle, synthetic) · Mar 2023 to Nov 2024 · INR assumed · refreshed 28 Nov 2026",
+          "font_size": "8",
+          "font_color": "#4A5750",
+          "font_alignment": "0"
+        }
+      ]
     }
   ],
   "style": {

@@ -12,28 +12,28 @@
           "name": "P2 hdr_title",
           "show_title": false,
           "fit": "entire",
-          "fixed_size": 822,
+          "fixed_size": 712,
           "style": {
             "background-color": "#0A3D1F"
           }
         },
         {
           "type": "paramctrl",
-          "parameter": "p Year Month",
+          "parameter": "Select Year Month",
           "mode": "compact",
-          "fixed_size": 140
+          "fixed_size": 177
         },
         {
           "type": "paramctrl",
-          "parameter": "p Category",
+          "parameter": "Select Category",
           "mode": "compact",
           "fixed_size": 178
         },
         {
           "type": "paramctrl",
-          "parameter": "p Payment Method",
+          "parameter": "Select Payment Method",
           "mode": "compact",
-          "fixed_size": 140
+          "fixed_size": 213
         }
       ],
       "style": {
@@ -210,7 +210,7 @@
     {
       "type": "container",
       "direction": "horizontal",
-      "fixed_size": 497,
+      "fixed_size": 479,
       "children": [
         {
           "type": "container",
@@ -233,13 +233,13 @@
                   "text": "Line value by category, ₹ lakh\n",
                   "bold": true,
                   "font_size": "10",
-                  "font_color": "#020618",
+                  "font_color": "#13241A",
                   "font_alignment": "0"
                 },
                 {
                   "text": "Right-click a category to drill through to its detail page",
-                  "font_size": "9",
-                  "font_color": "#62748E",
+                  "font_size": "7",
+                  "font_color": "#4A5750",
                   "font_alignment": "0"
                 }
               ],
@@ -251,7 +251,7 @@
               "show_title": false,
               "fit": "entire",
               "weight": 1,
-              "fixed_size": 439
+              "fixed_size": 421
             }
           ],
           "fixed_size": 462
@@ -286,8 +286,8 @@
                         {
                           "text": "Top 5 products by line value, ₹ lakh",
                           "bold": true,
-                          "font_size": "10",
-                          "font_color": "#020618",
+                          "font_size": "9",
+                          "font_color": "#13241A",
                           "font_alignment": "0"
                         }
                       ],
@@ -324,8 +324,8 @@
                         {
                           "text": "Order revenue by payment method, ₹ lakh",
                           "bold": true,
-                          "font_size": "10",
-                          "font_color": "#020618",
+                          "font_size": "8",
+                          "font_color": "#13241A",
                           "font_alignment": "0"
                         }
                       ],
@@ -365,7 +365,7 @@
                       "text": "Line value by category, last 12 full months, ₹ lakh (darker = more)",
                       "bold": true,
                       "font_size": "10",
-                      "font_color": "#020618",
+                      "font_color": "#13241A",
                       "font_alignment": "0"
                     }
                   ],
@@ -389,53 +389,58 @@
     {
       "type": "container",
       "direction": "horizontal",
-      "fixed_size": 38,
+      "fixed_size": 56,
       "children": [
         {
-          "type": "worksheet",
-          "name": "P2 ftr_text",
-          "show_title": false,
-          "fit": "entire",
-          "fixed_size": 580
+          "type": "text",
+          "fixed_size": 454,
+          "runs": [
+            {
+              "text": "Blinkit sales (Kaggle, synthetic) · Mar 2023 to Nov 2024 · INR assumed · refreshed 28 Nov 2026",
+              "font_size": "8",
+              "font_color": "#4A5750",
+              "font_alignment": "0"
+            }
+          ]
         },
         {
           "type": "container",
           "direction": "horizontal",
-          "fixed_size": 700,
+          "fixed_size": 826,
           "children": [
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|1 Overview|Overview|0"
             },
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|2 Sales|Sales|1"
             },
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|3 Delivery|Delivery|0"
             },
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|4 Experience|Experience|0"
             },
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|5 Marketing|Marketing|0"
             },
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|6 Insights|Insights|0"
             },
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|7 Forecast|Forecast|0"
             }
           ]

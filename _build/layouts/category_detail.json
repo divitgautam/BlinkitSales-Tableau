@@ -220,13 +220,13 @@
                   "text": "Line value by month, ₹ lakh\n",
                   "bold": true,
                   "font_size": "10",
-                  "font_color": "#020618",
+                  "font_color": "#13241A",
                   "font_alignment": "0"
                 },
                 {
                   "text": "Full months only",
                   "font_size": "9",
-                  "font_color": "#62748E",
+                  "font_color": "#4A5750",
                   "font_alignment": "0"
                 }
               ],
@@ -264,13 +264,13 @@
                   "text": "Orders by delivery status\n",
                   "bold": true,
                   "font_size": "10",
-                  "font_color": "#020618",
+                  "font_color": "#13241A",
                   "font_alignment": "0"
                 },
                 {
                   "text": "Orders containing this category",
                   "font_size": "9",
-                  "font_color": "#62748E",
+                  "font_color": "#4A5750",
                   "font_alignment": "0"
                 }
               ],
@@ -310,13 +310,13 @@
               "text": "Top 8 products in the category\n",
               "bold": true,
               "font_size": "10",
-              "font_color": "#020618",
+              "font_color": "#13241A",
               "font_alignment": "0"
             },
             {
               "text": "By line value",
               "font_size": "9",
-              "font_color": "#62748E",
+              "font_color": "#4A5750",
               "font_alignment": "0"
             }
           ],
@@ -334,11 +334,16 @@
       "fixed_size": 306
     },
     {
-      "type": "worksheet",
-      "name": "P8 ftr_text",
-      "show_title": false,
-      "fit": "entire",
-      "fixed_size": 38
+      "type": "text",
+      "fixed_size": 38,
+      "runs": [
+        {
+          "text": "Blinkit sales (Kaggle, synthetic) · Mar 2023 to Nov 2024 · INR assumed · refreshed 28 Nov 2026",
+          "font_size": "8",
+          "font_color": "#4A5750",
+          "font_alignment": "0"
+        }
+      ]
     }
   ],
   "style": {

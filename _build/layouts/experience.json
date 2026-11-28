@@ -12,28 +12,28 @@
           "name": "P4 hdr_title",
           "show_title": false,
           "fit": "entire",
-          "fixed_size": 822,
+          "fixed_size": 712,
           "style": {
             "background-color": "#0A3D1F"
           }
         },
         {
           "type": "paramctrl",
-          "parameter": "p Year Month",
+          "parameter": "Select Year Month",
           "mode": "compact",
-          "fixed_size": 140
+          "fixed_size": 177
         },
         {
           "type": "paramctrl",
-          "parameter": "p Category",
+          "parameter": "Select Category",
           "mode": "compact",
           "fixed_size": 178
         },
         {
           "type": "paramctrl",
-          "parameter": "p Payment Method",
+          "parameter": "Select Payment Method",
           "mode": "compact",
-          "fixed_size": 140
+          "fixed_size": 213
         }
       ],
       "style": {
@@ -233,13 +233,13 @@
                   "text": "Orders by star rating\n",
                   "bold": true,
                   "font_size": "10",
-                  "font_color": "#020618",
+                  "font_color": "#13241A",
                   "font_alignment": "0"
                 },
                 {
                   "text": "1 to 5 stars; counts on the bars",
                   "font_size": "9",
-                  "font_color": "#62748E",
+                  "font_color": "#4A5750",
                   "font_alignment": "0"
                 }
               ],
@@ -277,13 +277,13 @@
                   "text": "Average rating by delivery status\n",
                   "bold": true,
                   "font_size": "10",
-                  "font_color": "#020618",
+                  "font_color": "#13241A",
                   "font_alignment": "0"
                 },
                 {
                   "text": "Axis from 0 to 5 stars; the bars are almost equal",
-                  "font_size": "9",
-                  "font_color": "#62748E",
+                  "font_size": "8",
+                  "font_color": "#4A5750",
                   "font_alignment": "0"
                 }
               ],
@@ -321,13 +321,13 @@
                   "text": "Customers by order history\n",
                   "bold": true,
                   "font_size": "10",
-                  "font_color": "#020618",
+                  "font_color": "#13241A",
                   "font_alignment": "0"
                 },
                 {
                   "text": "Customers with orders: one order (New) or 2+ (Repeat)",
-                  "font_size": "9",
-                  "font_color": "#62748E",
+                  "font_size": "7",
+                  "font_color": "#4A5750",
                   "font_alignment": "0"
                 }
               ],
@@ -349,7 +349,7 @@
     {
       "type": "container",
       "direction": "horizontal",
-      "fixed_size": 250,
+      "fixed_size": 232,
       "children": [
         {
           "type": "container",
@@ -369,20 +369,14 @@
               "type": "text",
               "runs": [
                 {
-                  "text": "Negative sentiment by feedback category\n",
+                  "text": "Negative sentiment by feedback category",
                   "bold": true,
                   "font_size": "10",
-                  "font_color": "#020618",
-                  "font_alignment": "0"
-                },
-                {
-                  "text": "Colour = points above (red) or below (blue) the all-orders share; ColorBrewer RdBu",
-                  "font_size": "9",
-                  "font_color": "#62748E",
+                  "font_color": "#13241A",
                   "font_alignment": "0"
                 }
               ],
-              "fixed_size": 58
+              "fixed_size": 40
             },
             {
               "type": "worksheet",
@@ -422,7 +416,7 @@
               "show_title": false,
               "fit": "entire",
               "weight": 1,
-              "fixed_size": 192
+              "fixed_size": 174
             }
           ],
           "fixed_size": 640
@@ -432,53 +426,58 @@
     {
       "type": "container",
       "direction": "horizontal",
-      "fixed_size": 38,
+      "fixed_size": 56,
       "children": [
         {
-          "type": "worksheet",
-          "name": "P4 ftr_text",
-          "show_title": false,
-          "fit": "entire",
-          "fixed_size": 580
+          "type": "text",
+          "fixed_size": 454,
+          "runs": [
+            {
+              "text": "Blinkit sales (Kaggle, synthetic) · Mar 2023 to Nov 2024 · INR assumed · refreshed 28 Nov 2026",
+              "font_size": "8",
+              "font_color": "#4A5750",
+              "font_alignment": "0"
+            }
+          ]
         },
         {
           "type": "container",
           "direction": "horizontal",
-          "fixed_size": 700,
+          "fixed_size": 826,
           "children": [
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|1 Overview|Overview|0"
             },
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|2 Sales|Sales|0"
             },
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|3 Delivery|Delivery|0"
             },
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|4 Experience|Experience|1"
             },
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|5 Marketing|Marketing|0"
             },
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|6 Insights|Insights|0"
             },
             {
               "type": "text",
-              "fixed_size": 100,
+              "fixed_size": 118,
               "text": "NAV|7 Forecast|Forecast|0"
             }
           ]

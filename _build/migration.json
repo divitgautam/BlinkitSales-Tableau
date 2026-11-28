@@ -27,7 +27,7 @@
  },
  "parameters": [
   {
-   "name": "p Category",
+   "name": "Select Category",
    "values": [
     "(All)",
     "Baby Care",
@@ -45,7 +45,7 @@
    "default": "(All)"
   },
   {
-   "name": "p Year Month",
+   "name": "Select Year Month",
    "values": [
     "(All)",
     "Mar 23",
@@ -73,7 +73,7 @@
    "default": "(All)"
   },
   {
-   "name": "p Payment Method",
+   "name": "Select Payment Method",
    "values": [
     "(All)",
     "Card",
@@ -84,7 +84,7 @@
    "default": "(All)"
   },
   {
-   "name": "p Target Audience",
+   "name": "Select Target Audience",
    "values": [
     "(All)",
     "Everyone",
@@ -95,7 +95,7 @@
    "default": "(All)"
   },
   {
-   "name": "p Channel",
+   "name": "Select Channel",
    "values": [
     "(All)",
     "App",
@@ -109,27 +109,27 @@
  "calcs": [
   {
    "name": "In Category",
-   "formula": "[p Category] = \"(All)\" OR [Category] = [p Category] OR NOT ([Source] = 'dim_product' OR [Source] = 'fact_inventory' OR [Source] = 'fact_orders')",
+   "formula": "[Select Category] = \"(All)\" OR [Category] = [Select Category] OR NOT ([Source] = 'dim_product' OR [Source] = 'fact_inventory' OR [Source] = 'fact_orders')",
    "datatype": "boolean"
   },
   {
    "name": "In Year Month",
-   "formula": "[p Year Month] = \"(All)\" OR [Year Month] = [p Year Month] OR NOT ([Source] = 'Date' OR [Source] = 'fact_inventory' OR [Source] = 'fact_marketing' OR [Source] = 'fact_orders')",
+   "formula": "[Select Year Month] = \"(All)\" OR [Year Month] = [Select Year Month] OR NOT ([Source] = 'Date' OR [Source] = 'fact_inventory' OR [Source] = 'fact_marketing' OR [Source] = 'fact_orders')",
    "datatype": "boolean"
   },
   {
    "name": "In Payment Method",
-   "formula": "[p Payment Method] = \"(All)\" OR [Payment Method] = [p Payment Method] OR NOT ([Source] = 'fact_orders')",
+   "formula": "[Select Payment Method] = \"(All)\" OR [Payment Method] = [Select Payment Method] OR NOT ([Source] = 'fact_orders')",
    "datatype": "boolean"
   },
   {
    "name": "In Target Audience",
-   "formula": "[p Target Audience] = \"(All)\" OR [Target Audience] = [p Target Audience] OR NOT ([Source] = 'fact_marketing')",
+   "formula": "[Select Target Audience] = \"(All)\" OR [Target Audience] = [Select Target Audience] OR NOT ([Source] = 'fact_marketing')",
    "datatype": "boolean"
   },
   {
    "name": "In Channel",
-   "formula": "[p Channel] = \"(All)\" OR [Channel] = [p Channel] OR NOT ([Source] = 'fact_marketing')",
+   "formula": "[Select Channel] = \"(All)\" OR [Channel] = [Select Channel] OR NOT ([Source] = 'fact_marketing')",
    "datatype": "boolean"
   },
   {
@@ -172,7 +172,7 @@
    "name": "Avg Margin %",
    "formula": "IF ZN(100) = 0 THEN NULL ELSE (AVG(IF [Source]='dim_product' THEN [Margin Percentage] END)) / (100) END",
    "datatype": "real",
-   "fmt": "p0.0"
+   "fmt": "p0.0%"
   },
   {
    "name": "Avg Minutes Late",
@@ -339,7 +339,7 @@
    "name": "Lever Value % of Revenue",
    "formula": "SUM(IF [Source]='Levers' THEN [Pct of Revenue] END)",
    "datatype": "real",
-   "fmt": "p0.0"
+   "fmt": "p0.0%"
   },
   {
    "name": "Lever Exposure Removed",
@@ -417,13 +417,13 @@
    "name": "Slightly Delayed %",
    "formula": "IF ZN([Orders]) = 0 THEN NULL ELSE (SUM(IF [Source]='fact_orders' AND ([Delivery Status] = \"Slightly Delayed\") THEN [Rows] END)) / ([Orders]) END",
    "datatype": "real",
-   "fmt": "p0.0"
+   "fmt": "p0.0%"
   },
   {
    "name": "Significantly Delayed %",
    "formula": "IF ZN([Orders]) = 0 THEN NULL ELSE (SUM(IF [Source]='fact_orders' AND ([Delivery Status] = \"Significantly Delayed\") THEN [Rows] END)) / ([Orders]) END",
    "datatype": "real",
-   "fmt": "p0.0"
+   "fmt": "p0.0%"
   },
   {
    "name": "Poor Experience Orders",
@@ -441,7 +441,7 @@
    "name": "Negative Sentiment %",
    "formula": "IF ZN([Orders]) = 0 THEN NULL ELSE (SUM(IF [Source]='fact_orders' AND ([Sentiment] = \"Negative\") THEN [Rows] END)) / ([Orders]) END",
    "datatype": "real",
-   "fmt": "p0.0"
+   "fmt": "p0.0%"
   },
   {
    "name": "Orders (Full Months)",
@@ -465,7 +465,7 @@
    "name": "Repeat Rate",
    "formula": "IF ZN([Customers Ordering]) = 0 THEN NULL ELSE ([Repeat Customers]) / ([Customers Ordering]) END",
    "datatype": "real",
-   "fmt": "p0.0"
+   "fmt": "p0.0%"
   },
   {
    "name": "Card Units Sold",
@@ -477,7 +477,7 @@
    "name": "Category Share",
    "formula": "IF ZN(TOTAL([Line Value])) = 0 THEN NULL ELSE ([Line Value]) / (TOTAL([Line Value])) END",
    "datatype": "real",
-   "fmt": "p0.0",
+   "fmt": "p0.0%",
    "table_calc": "Rows"
   },
   {
@@ -497,7 +497,7 @@
    "name": "Category Share of All",
    "formula": "IF ZN(MIN({FIXED : SUM(IF [Source]='fact_orders' AND [In Year Month] AND [In Payment Method] AND [In Target Audience] AND [In Channel] THEN [Line Amount] END)})) = 0 THEN NULL ELSE ([Line Value]) / (MIN({FIXED : SUM(IF [Source]='fact_orders' AND [In Year Month] AND [In Payment Method] AND [In Target Audience] AND [In Channel] THEN [Line Amount] END)})) END",
    "datatype": "real",
-   "fmt": "p0.0"
+   "fmt": "p0.0%"
   },
   {
    "name": "Card Line Value",
@@ -509,7 +509,10 @@
    "name": "Title Sales",
    "formula": "IF FIRST() = 0 THEN WINDOW_MAX(IF RANK([Line Value]) = 1 THEN ATTR([Category]) END) + \" leads at \" + IFNULL((((IF ((WINDOW_MAX([Line Value]) / WINDOW_SUM([Line Value])) * 100) < 0 AND ROUND(ABS((WINDOW_MAX([Line Value]) / WINDOW_SUM([Line Value])) * 100) * 10, 0) > 0 THEN \"-\" ELSE \"\" END) + STR(INT(ROUND(ABS((WINDOW_MAX([Line Value]) / WINDOW_SUM([Line Value])) * 100) * 10, 0) / 10)) + \".\" + RIGHT(\"0\" + STR(INT(ROUND(ABS((WINDOW_MAX([Line Value]) / WINDOW_SUM([Line Value])) * 100) * 10, 0)) % 10), 1)) + \"%\"), \"\") + \" of line value; top 3 hold \" + IFNULL((((IF ((WINDOW_SUM(IF RANK([Line Value]) <= 3 THEN [Line Value] END) / WINDOW_SUM([Line Value])) * 100) < 0 AND ROUND(ABS((WINDOW_SUM(IF RANK([Line Value]) <= 3 THEN [Line Value] END) / WINDOW_SUM([Line Value])) * 100) * 1, 0) > 0 THEN \"-\" ELSE \"\" END) + STR(INT(ROUND(ABS((WINDOW_SUM(IF RANK([Line Value]) <= 3 THEN [Line Value] END) / WINDOW_SUM([Line Value])) * 100) * 1, 0)))) + \"%\"), \"\") END",
    "datatype": "string",
-   "table_calc": "Rows",
+   "table_calc": {
+    "ordering_type": "Field",
+    "ordering_field": "[Extract].[Category]"
+   },
    "sample": "Dairy & Breakfast leads at 12.9% of line value; top 3 hold 36%"
   },
   {
@@ -588,7 +591,7 @@
    "name": "CTR",
    "formula": "IF ZN([Total Impressions]) = 0 THEN NULL ELSE ([Total Clicks]) / ([Total Impressions]) END",
    "datatype": "real",
-   "fmt": "p0.00"
+   "fmt": "p0.00%"
   },
   {
    "name": "Cost per Click",
@@ -606,7 +609,7 @@
    "name": "Conversion Rate",
    "formula": "IF ZN([Total Clicks]) = 0 THEN NULL ELSE ([Total Conversions]) / ([Total Clicks]) END",
    "datatype": "real",
-   "fmt": "p0.0"
+   "fmt": "p0.0%"
   },
   {
    "name": "Cost per Conversion",
@@ -624,7 +627,7 @@
    "name": "Damage Rate",
    "formula": "IF ZN([Stock Received]) = 0 THEN NULL ELSE ([Damaged Stock]) / ([Stock Received]) END",
    "datatype": "real",
-   "fmt": "p0.00"
+   "fmt": "p0.00%"
   },
   {
    "name": "Δ Revenue",
@@ -786,7 +789,7 @@
    "name": "F25 vs LTM %",
    "formula": "IF ZN([LTM Revenue]) = 0 THEN NULL ELSE ((ZN([F25 Revenue]) - ZN([LTM Revenue]))) / ([LTM Revenue]) END",
    "datatype": "real",
-   "fmt": "p+0.0%;-0.0%;0.0"
+   "fmt": "p+0.0%;-0.0%;0.0%"
   },
   {
    "name": "Δ F25 Range",
@@ -816,7 +819,7 @@
    "name": "Revenue at Risk %",
    "formula": "IF ZN(MIN({EXCLUDE [Experience Class] : [Revenue]})) = 0 THEN NULL ELSE ([Revenue at Risk]) / (MIN({EXCLUDE [Experience Class] : [Revenue]})) END",
    "datatype": "real",
-   "fmt": "p0.0"
+   "fmt": "p0.0%"
   },
   {
    "name": "Avg Monthly Revenue at Risk",
@@ -870,13 +873,13 @@
    "name": "On-Time %",
    "formula": "IF ZN([Orders]) = 0 THEN NULL ELSE ([On-Time Orders]) / ([Orders]) END",
    "datatype": "real",
-   "fmt": "p0.0"
+   "fmt": "p0.0%"
   },
   {
    "name": "Late %",
    "formula": "IF ZN([Orders]) = 0 THEN NULL ELSE ([Late Orders]) / ([Orders]) END",
    "datatype": "real",
-   "fmt": "p0.0"
+   "fmt": "p0.0%"
   },
   {
    "name": "Card Slightly Delayed %",
@@ -918,13 +921,13 @@
    "name": "Poor Experience Rate",
    "formula": "IF ZN([Orders]) = 0 THEN NULL ELSE ([Poor Experience Orders]) / ([Orders]) END",
    "datatype": "real",
-   "fmt": "p0.0"
+   "fmt": "p0.0%"
   },
   {
    "name": "Low Rating %",
    "formula": "IF ZN([Orders]) = 0 THEN NULL ELSE ([Low Rating Orders]) / ([Orders]) END",
    "datatype": "real",
-   "fmt": "p0.0"
+   "fmt": "p0.0%"
   },
   {
    "name": "Negative Sentiment vs All (pp)",
@@ -1293,18 +1296,6 @@
    "sample": "▼ 7.0% Oct 24 vs Oct 23"
   },
   {
-   "name": "Footer Text (line 1)",
-   "formula": "\"Blinkit sales (Kaggle, synthetic) · \" + IFNULL((CASE MONTH(MIN({FIXED : MIN(IF [Source]='fact_orders' THEN [Order Date] END)})) WHEN 1 THEN \"Jan\" WHEN 2 THEN \"Feb\" WHEN 3 THEN \"Mar\" WHEN 4 THEN \"Apr\" WHEN 5 THEN \"May\" WHEN 6 THEN \"Jun\" WHEN 7 THEN \"Jul\" WHEN 8 THEN \"Aug\" WHEN 9 THEN \"Sep\" WHEN 10 THEN \"Oct\" WHEN 11 THEN \"Nov\" WHEN 12 THEN \"Dec\" END) + \" \" + STR(YEAR(MIN({FIXED : MIN(IF [Source]='fact_orders' THEN [Order Date] END)}))), \"\") + \" to \"",
-   "datatype": "string",
-   "sample": "Blinkit sales (Kaggle, synthetic) · Mar 2023 to"
-  },
-  {
-   "name": "Footer Text (line 2)",
-   "formula": "IFNULL((CASE MONTH(MIN({FIXED : MAX(IF [Source]='fact_orders' THEN [Order Date] END)})) WHEN 1 THEN \"Jan\" WHEN 2 THEN \"Feb\" WHEN 3 THEN \"Mar\" WHEN 4 THEN \"Apr\" WHEN 5 THEN \"May\" WHEN 6 THEN \"Jun\" WHEN 7 THEN \"Jul\" WHEN 8 THEN \"Aug\" WHEN 9 THEN \"Sep\" WHEN 10 THEN \"Oct\" WHEN 11 THEN \"Nov\" WHEN 12 THEN \"Dec\" END) + \" \" + STR(YEAR(MIN({FIXED : MAX(IF [Source]='fact_orders' THEN [Order Date] END)}))), \"\") + \" · INR assumed · refreshed \" + IFNULL(STR(DAY(MAX(IF [Source]='Refresh Info' THEN [Refreshed] END))) + \" \" + (CASE MONTH(MAX(IF [Source]='Refresh Info' THEN [Refreshed] END)) WHEN 1 THEN \"Jan\" WHEN 2 THEN \"Feb\" WHEN 3 THEN \"Mar\" WHEN 4 THEN \"Apr\" WHEN 5 THEN \"May\" WHEN 6 THEN \"Jun\" WHEN 7 THEN \"Jul\" WHEN 8 THEN \"Aug\" WHEN 9 THEN \"Sep\" WHEN 10 THEN \"Oct\" WHEN 11 THEN \"Nov\" WHEN 12 THEN \"Dec\" END) + \" \" + STR(YEAR(MAX(IF [Source]='Refresh Info' THEN [Refreshed] END))), \"\")",
-   "datatype": "string",
-   "sample": "Nov 2024 · INR assumed · refreshed 28 Nov 2026"
-  },
-  {
    "name": "Δ Line Value · #46525F",
    "formula": "IF [Δ Line Value Color] = \"#46525F\" THEN [Δ Line Value] END",
    "datatype": "string"
@@ -1367,6 +1358,18 @@
    "formula": "IF [Δ Units Sold Color] = \"#C0392B\" THEN [Δ Units Sold] END",
    "datatype": "string",
    "sample": "▼ 5.1% Oct 24 vs Oct 23"
+  },
+  {
+   "name": "Month Start >= 2023-11-01",
+   "formula": "[Month Start] >= #2023-11-01#",
+   "datatype": "boolean"
+  },
+  {
+   "name": "Month No",
+   "formula": "DATEPART('month', [Month Start])",
+   "datatype": "integer",
+   "role": "dimension",
+   "field_type": "ordinal"
   },
   {
    "name": "Δ Late % · #46525F",
@@ -1433,6 +1436,13 @@
    "sample": "▲ 7.3 pp Oct 24 vs Oct 23"
   },
   {
+   "name": "Order Hour (axis)",
+   "formula": "[Order Hour]",
+   "datatype": "integer",
+   "role": "dimension",
+   "field_type": "ordinal"
+  },
+  {
    "name": "Δ Low Rating % · #46525F",
    "formula": "IF [Δ Low Rating % Color] = \"#46525F\" THEN [Δ Low Rating %] END",
    "datatype": "string"
@@ -1495,6 +1505,13 @@
    "name": "Δ Repeat Rate · #1E7F4B",
    "formula": "IF [Δ Repeat Rate Color] = \"#1E7F4B\" THEN [Δ Repeat Rate] END",
    "datatype": "string"
+  },
+  {
+   "name": "Rating (axis)",
+   "formula": "[Rating]",
+   "datatype": "integer",
+   "role": "dimension",
+   "field_type": "ordinal"
   },
   {
    "name": "Δ Clicks · #46525F",
@@ -1577,18 +1594,6 @@
    "datatype": "string"
   },
   {
-   "name": "Δ Marketing Spend · #46525F",
-   "formula": "IF [Δ Marketing Spend Color] = \"#46525F\" THEN [Δ Marketing Spend] END",
-   "datatype": "string",
-   "sample": "▼ 3.8% Oct 24 vs Oct 23"
-  },
-  {
-   "name": "Δ Backtest · #46525F",
-   "formula": "IF [Δ Neutral Color] = \"#46525F\" THEN [Δ Backtest] END",
-   "datatype": "string",
-   "sample": "Within the 5% target"
-  },
-  {
    "name": "Δ F25 Revenue · #46525F",
    "formula": "IF [Δ F25 Revenue Color] = \"#46525F\" THEN [Δ F25 Revenue] END",
    "datatype": "string"
@@ -1603,24 +1608,6 @@
    "name": "Δ F25 Revenue · #1E7F4B",
    "formula": "IF [Δ F25 Revenue Color] = \"#1E7F4B\" THEN [Δ F25 Revenue] END",
    "datatype": "string"
-  },
-  {
-   "name": "Δ Lever Exposure · #46525F",
-   "formula": "IF [Δ Neutral Color] = \"#46525F\" THEN [Δ Lever Exposure] END",
-   "datatype": "string",
-   "sample": "7.7% of 12-mo revenue ₹66.60 L"
-  },
-  {
-   "name": "Δ F25 Range · #46525F",
-   "formula": "IF [Δ Neutral Color] = \"#46525F\" THEN [Δ F25 Range] END",
-   "datatype": "string",
-   "sample": "Last 12 months inside range"
-  },
-  {
-   "name": "Δ F25 vs LTM · #46525F",
-   "formula": "IF [Δ Neutral Color] = \"#46525F\" THEN [Δ F25 vs LTM] END",
-   "datatype": "string",
-   "sample": "-₹2.07 L vs ₹66.60 L (12 mo)"
   },
   {
    "name": "Δ Conversion Rate · #46525F",
@@ -1676,6 +1663,32 @@
      "values": [
       true
      ]
+    },
+    {
+     "column": "Source",
+     "values": [
+      "fact_orders"
+     ]
+    }
+   ],
+   "title_filters": [
+    {
+     "column": "In Category",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Year Month",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Payment Method",
+     "values": [
+      true
+     ]
     }
    ],
    "caption": "Line value by category, ₹ lakh",
@@ -1686,9 +1699,6 @@
     "Category"
    ],
    "measures": [
-    "Category Share",
-    "On-Time %",
-    "Avg Rating",
     "Line Value ₹ L"
    ],
    "tooltip": [
@@ -1697,6 +1707,18 @@
     "Avg Rating"
    ],
    "sort": "Line Value ₹ L",
+   "aliases": {
+    "Category Share": "Share of line value",
+    "On-Time %": "On time",
+    "Avg Rating": "Avg rating",
+    "Line Value ₹ L": "Line value"
+   },
+   "header_w": {
+    "Category": 220
+   },
+   "header_pt": {
+    "Category": 9
+   },
    "title_pt": 10,
    "sub_pt": 7,
    "kind": "bar"
@@ -1704,6 +1726,32 @@
   {
    "name": "P1 bar_exp",
    "filters": [
+    {
+     "column": "In Category",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Year Month",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Payment Method",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "Source",
+     "values": [
+      "fact_orders"
+     ]
+    }
+   ],
+   "title_filters": [
     {
      "column": "In Category",
      "values": [
@@ -1735,6 +1783,15 @@
    ],
    "tooltip": [],
    "sort": null,
+   "aliases": {
+    "Revenue ₹ L": "Revenue"
+   },
+   "header_w": {
+    "Experience Class": 201
+   },
+   "header_pt": {
+    "Experience Class": 9
+   },
    "title_pt": 10,
    "sub_pt": 8,
    "kind": "bar"
@@ -1821,7 +1878,7 @@
      ]
     }
    ],
-   "size": 20,
+   "size": 19,
    "label_pt": 9,
    "line_pt": 7
   },
@@ -1864,7 +1921,7 @@
      ]
     }
    ],
-   "size": 20,
+   "size": 19,
    "label_pt": 9,
    "line_pt": 7
   },
@@ -1999,39 +2056,6 @@
   },
   {
    "kind": "title",
-   "name": "P1 ftr_text",
-   "field": "Footer Text",
-   "header": false,
-   "filters": [
-    {
-     "column": "In Category",
-     "values": [
-      true
-     ]
-    },
-    {
-     "column": "In Year Month",
-     "values": [
-      true
-     ]
-    },
-    {
-     "column": "In Payment Method",
-     "values": [
-      true
-     ]
-    }
-   ],
-   "pt": 8,
-   "bold": false,
-   "muted": true,
-   "fields": [
-    "Footer Text (line 1)",
-    "Footer Text (line 2)"
-   ]
-  },
-  {
-   "kind": "title",
    "name": "P1 hdr_title",
    "field": "Title Overview",
    "header": true,
@@ -2055,13 +2079,46 @@
      ]
     }
    ],
-   "pt": 10,
+   "detail": [],
+   "pt": 9,
    "bold": true,
    "muted": false
   },
   {
    "name": "P1 line_rev",
    "filters": [
+    {
+     "column": "In Category",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Year Month",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Payment Method",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "Source",
+     "values": [
+      "fact_orders"
+     ]
+    },
+    {
+     "column": "Is Full Month",
+     "values": [
+      true
+     ]
+    }
+   ],
+   "title_filters": [
     {
      "column": "In Category",
      "values": [
@@ -2093,6 +2150,9 @@
    ],
    "tooltip": [],
    "sort": null,
+   "aliases": {
+    "Revenue ₹ L": "Revenue"
+   },
    "title_pt": 9,
    "sub_pt": 9,
    "kind": "line",
@@ -2101,6 +2161,32 @@
   {
    "name": "P2 bar_cat",
    "filters": [
+    {
+     "column": "In Category",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Year Month",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Payment Method",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "Source",
+     "values": [
+      "fact_orders"
+     ]
+    }
+   ],
+   "title_filters": [
     {
      "column": "In Category",
      "values": [
@@ -2128,9 +2214,6 @@
     "Category"
    ],
    "measures": [
-    "Category Share",
-    "Avg Margin %",
-    "On-Time %",
     "Line Value ₹ L"
    ],
    "tooltip": [
@@ -2139,6 +2222,18 @@
     "On-Time %"
    ],
    "sort": "Line Value ₹ L",
+   "aliases": {
+    "Category Share": "Share of line value",
+    "Avg Margin %": "Avg margin",
+    "On-Time %": "On time",
+    "Line Value ₹ L": "Line value"
+   },
+   "header_w": {
+    "Category": 198
+   },
+   "header_pt": {
+    "Category": 8
+   },
    "title_pt": 10,
    "sub_pt": 7,
    "kind": "bar"
@@ -2146,6 +2241,32 @@
   {
    "name": "P2 bar_pay",
    "filters": [
+    {
+     "column": "In Category",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Year Month",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Payment Method",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "Source",
+     "values": [
+      "fact_orders"
+     ]
+    }
+   ],
+   "title_filters": [
     {
      "column": "In Category",
      "values": [
@@ -2177,13 +2298,53 @@
    ],
    "tooltip": [],
    "sort": "Revenue ₹ L",
-   "title_pt": 10,
+   "aliases": {
+    "Revenue ₹ L": "Revenue"
+   },
+   "header_w": {
+    "Payment Method": 80
+   },
+   "header_pt": {
+    "Payment Method": 9
+   },
+   "title_pt": 8,
    "sub_pt": 9,
    "kind": "bar"
   },
   {
    "name": "P2 bar_prod",
    "filters": [
+    {
+     "column": "In Category",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Year Month",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Payment Method",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "Source",
+     "values": [
+      "fact_orders"
+     ]
+    },
+    {
+     "column": "Product Label",
+     "top": 5,
+     "by": "SUM(Line Amount)"
+    }
+   ],
+   "title_filters": [
     {
      "column": "In Category",
      "values": [
@@ -2215,7 +2376,16 @@
    ],
    "tooltip": [],
    "sort": "Line Value ₹ L",
-   "title_pt": 10,
+   "aliases": {
+    "Line Value ₹ L": "Line value"
+   },
+   "header_w": {
+    "Product Label": 213
+   },
+   "header_pt": {
+    "Product Label": 7
+   },
+   "title_pt": 9,
    "sub_pt": 9,
    "kind": "bar"
   },
@@ -2258,7 +2428,7 @@
      ]
     }
    ],
-   "size": 20,
+   "size": 17,
    "label_pt": 9,
    "line_pt": 9
   },
@@ -2301,7 +2471,7 @@
      ]
     }
    ],
-   "size": 20,
+   "size": 18,
    "label_pt": 9,
    "line_pt": 8
   },
@@ -2344,7 +2514,7 @@
      ]
     }
    ],
-   "size": 20,
+   "size": 17,
    "label_pt": 9,
    "line_pt": 9
   },
@@ -2387,7 +2557,7 @@
      ]
     }
    ],
-   "size": 20,
+   "size": 17,
    "label_pt": 9,
    "line_pt": 9
   },
@@ -2430,42 +2600,9 @@
      ]
     }
    ],
-   "size": 20,
+   "size": 17,
    "label_pt": 9,
    "line_pt": 9
-  },
-  {
-   "kind": "title",
-   "name": "P2 ftr_text",
-   "field": "Footer Text",
-   "header": false,
-   "filters": [
-    {
-     "column": "In Category",
-     "values": [
-      true
-     ]
-    },
-    {
-     "column": "In Year Month",
-     "values": [
-      true
-     ]
-    },
-    {
-     "column": "In Payment Method",
-     "values": [
-      true
-     ]
-    }
-   ],
-   "pt": 8,
-   "bold": false,
-   "muted": true,
-   "fields": [
-    "Footer Text (line 1)",
-    "Footer Text (line 2)"
-   ]
   },
   {
    "kind": "title",
@@ -2492,6 +2629,9 @@
      ]
     }
    ],
+   "detail": [
+    "Category"
+   ],
    "pt": 10,
    "bold": true,
    "muted": false
@@ -2499,6 +2639,44 @@
   {
    "name": "P2 mx_heat",
    "filters": [
+    {
+     "column": "In Category",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Year Month",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Payment Method",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "Source",
+     "values": [
+      "fact_orders"
+     ]
+    },
+    {
+     "column": "Is Full Month",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "Month Start >= 2023-11-01",
+     "values": [
+      true
+     ]
+    }
+   ],
+   "title_filters": [
     {
      "column": "In Category",
      "values": [
@@ -2524,16 +2702,27 @@
    "subtitle": null,
    "dims": [
     "Category",
-    "Year Month"
+    "YEAR(Month Start)",
+    "Month No"
    ],
    "measures": [
     "Line Value ₹ L Plain"
    ],
    "tooltip": [],
    "sort": null,
+   "aliases": {
+    "Line Value ₹ L Plain": "Line value ₹ L"
+   },
+   "header_w": {
+    "Category": 242
+   },
+   "header_pt": {
+    "Category": 10
+   },
    "title_pt": 10,
    "sub_pt": 9,
-   "kind": "heatmap"
+   "kind": "heatmap",
+   "label": false
   },
   {
    "kind": "card",
@@ -2574,7 +2763,7 @@
      ]
     }
    ],
-   "size": 20,
+   "size": 18,
    "label_pt": 9,
    "line_pt": 8
   },
@@ -2617,7 +2806,7 @@
      ]
     }
    ],
-   "size": 20,
+   "size": 18,
    "label_pt": 9,
    "line_pt": 8
   },
@@ -2660,7 +2849,7 @@
      ]
     }
    ],
-   "size": 20,
+   "size": 19,
    "label_pt": 8,
    "line_pt": 8
   },
@@ -2703,7 +2892,7 @@
      ]
     }
    ],
-   "size": 20,
+   "size": 18,
    "label_pt": 9,
    "line_pt": 8
   },
@@ -2746,13 +2935,39 @@
      ]
     }
    ],
-   "size": 20,
+   "size": 18,
    "label_pt": 9,
    "line_pt": 8
   },
   {
    "name": "P3 col_band",
    "filters": [
+    {
+     "column": "In Category",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Year Month",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Payment Method",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "Source",
+     "values": [
+      "fact_orders"
+     ]
+    }
+   ],
+   "title_filters": [
     {
      "column": "In Category",
      "values": [
@@ -2808,30 +3023,15 @@
      "values": [
       true
      ]
+    },
+    {
+     "column": "Source",
+     "values": [
+      "fact_orders"
+     ]
     }
    ],
-   "caption": "Late share by hour of day",
-   "title": "Late share by hour of day",
-   "title_measure": null,
-   "subtitle": "Share of orders in each hour delivered more than 5 minutes late; no peak hour",
-   "dims": [
-    "Order Hour"
-   ],
-   "measures": [
-    "Late %"
-   ],
-   "tooltip": [],
-   "sort": null,
-   "title_pt": 10,
-   "sub_pt": 7,
-   "kind": "column"
-  },
-  {
-   "kind": "title",
-   "name": "P3 ftr_text",
-   "field": "Footer Text",
-   "header": false,
-   "filters": [
+   "title_filters": [
     {
      "column": "In Category",
      "values": [
@@ -2851,13 +3051,24 @@
      ]
     }
    ],
-   "pt": 8,
-   "bold": false,
-   "muted": true,
-   "fields": [
-    "Footer Text (line 1)",
-    "Footer Text (line 2)"
-   ]
+   "caption": "Late share by hour of day",
+   "title": "Late share by hour of day",
+   "title_measure": null,
+   "subtitle": "Share of orders in each hour delivered more than 5 minutes late; no peak hour",
+   "dims": [
+    "Order Hour (axis)"
+   ],
+   "measures": [
+    "Late %"
+   ],
+   "tooltip": [],
+   "sort": null,
+   "aliases": {
+    "Late %": "Late share"
+   },
+   "title_pt": 10,
+   "sub_pt": 7,
+   "kind": "column"
   },
   {
    "kind": "title",
@@ -2884,13 +3095,46 @@
      ]
     }
    ],
-   "pt": 10,
+   "detail": [],
+   "pt": 9,
    "bold": true,
    "muted": false
   },
   {
    "name": "P3 line_status",
    "filters": [
+    {
+     "column": "In Category",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Year Month",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Payment Method",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "Source",
+     "values": [
+      "fact_orders"
+     ]
+    },
+    {
+     "column": "Is Full Month",
+     "values": [
+      true
+     ]
+    }
+   ],
+   "title_filters": [
     {
      "column": "In Category",
      "values": [
@@ -2924,14 +3168,64 @@
    ],
    "tooltip": [],
    "sort": null,
+   "aliases": {
+    "On-Time %": "On time",
+    "Slightly Delayed %": "Slightly delayed",
+    "Significantly Delayed %": "Significantly delayed"
+   },
    "title_pt": 10,
    "sub_pt": 9,
    "kind": "line",
-   "x": "MONTHTRUNC(Month Start)"
+   "x": "MONTHTRUNC(Month Start)",
+   "colors": {
+    "On-Time %": "#0C831F",
+    "Slightly Delayed %": "#B98300",
+    "Significantly Delayed %": "#C0392B"
+   },
+   "legend": [
+    [
+     "On time",
+     "#0C831F"
+    ],
+    [
+     "Slightly delayed",
+     "#B98300"
+    ],
+    [
+     "Significantly delayed",
+     "#C0392B"
+    ]
+   ]
   },
   {
    "name": "P4 bar_ctype",
    "filters": [
+    {
+     "column": "In Category",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Year Month",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Payment Method",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "Source",
+     "values": [
+      "fact_orders"
+     ]
+    }
+   ],
+   "title_filters": [
     {
      "column": "In Category",
      "values": [
@@ -2963,6 +3257,15 @@
    ],
    "tooltip": [],
    "sort": "Customers Ordering",
+   "aliases": {
+    "Customers Ordering": "Customers"
+   },
+   "header_w": {
+    "Customer Type": 108
+   },
+   "header_pt": {
+    "Customer Type": 9
+   },
    "title_pt": 10,
    "sub_pt": 7,
    "kind": "bar"
@@ -2970,6 +3273,39 @@
   {
    "name": "P4 bar_rar",
    "filters": [
+    {
+     "column": "In Category",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Year Month",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Payment Method",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "Source",
+     "values": [
+      "fact_orders"
+     ]
+    },
+    {
+     "column": "Experience Class",
+     "values": [
+      "Good experience"
+     ],
+     "exclude": true
+    }
+   ],
+   "title_filters": [
     {
      "column": "In Category",
      "values": [
@@ -3001,6 +3337,15 @@
    ],
    "tooltip": [],
    "sort": null,
+   "aliases": {
+    "Revenue at Risk ₹ L": "Revenue at Risk"
+   },
+   "header_w": {
+    "Experience Class": 201
+   },
+   "header_pt": {
+    "Experience Class": 9
+   },
    "title_pt": 9,
    "sub_pt": 7,
    "kind": "bar"
@@ -3008,6 +3353,32 @@
   {
    "name": "P4 bar_status",
    "filters": [
+    {
+     "column": "In Category",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Year Month",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Payment Method",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "Source",
+     "values": [
+      "fact_orders"
+     ]
+    }
+   ],
+   "title_filters": [
     {
      "column": "In Category",
      "values": [
@@ -3035,13 +3406,21 @@
     "Delivery Status"
    ],
    "measures": [
-    "Orders",
     "Avg Rating"
    ],
    "tooltip": [
     "Orders"
    ],
    "sort": null,
+   "aliases": {
+    "Avg Rating": "Average rating"
+   },
+   "header_w": {
+    "Delivery Status": 220
+   },
+   "header_pt": {
+    "Delivery Status": 9
+   },
    "title_pt": 10,
    "sub_pt": 8,
    "kind": "bar"
@@ -3085,7 +3464,7 @@
      ]
     }
    ],
-   "size": 20,
+   "size": 18,
    "label_pt": 9,
    "line_pt": 8
   },
@@ -3128,7 +3507,7 @@
      ]
     }
    ],
-   "size": 20,
+   "size": 18,
    "label_pt": 9,
    "line_pt": 8
   },
@@ -3171,7 +3550,7 @@
      ]
     }
    ],
-   "size": 20,
+   "size": 18,
    "label_pt": 9,
    "line_pt": 8
   },
@@ -3214,7 +3593,7 @@
      ]
     }
    ],
-   "size": 20,
+   "size": 17,
    "label_pt": 9,
    "line_pt": 9
   },
@@ -3257,13 +3636,39 @@
      ]
     }
    ],
-   "size": 20,
+   "size": 19,
    "label_pt": 7,
    "line_pt": 9
   },
   {
    "name": "P4 col_rating",
    "filters": [
+    {
+     "column": "In Category",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Year Month",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Payment Method",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "Source",
+     "values": [
+      "fact_orders"
+     ]
+    }
+   ],
+   "title_filters": [
     {
      "column": "In Category",
      "values": [
@@ -3288,7 +3693,7 @@
    "title_measure": null,
    "subtitle": "1 to 5 stars; counts on the bars",
    "dims": [
-    "Rating"
+    "Rating (axis)"
    ],
    "measures": [
     "Orders"
@@ -3298,39 +3703,6 @@
    "title_pt": 10,
    "sub_pt": 9,
    "kind": "column"
-  },
-  {
-   "kind": "title",
-   "name": "P4 ftr_text",
-   "field": "Footer Text",
-   "header": false,
-   "filters": [
-    {
-     "column": "In Category",
-     "values": [
-      true
-     ]
-    },
-    {
-     "column": "In Year Month",
-     "values": [
-      true
-     ]
-    },
-    {
-     "column": "In Payment Method",
-     "values": [
-      true
-     ]
-    }
-   ],
-   "pt": 8,
-   "bold": false,
-   "muted": true,
-   "fields": [
-    "Footer Text (line 1)",
-    "Footer Text (line 2)"
-   ]
   },
   {
    "kind": "title",
@@ -3357,7 +3729,8 @@
      ]
     }
    ],
-   "pt": 10,
+   "detail": [],
+   "pt": 9,
    "bold": true,
    "muted": false
   },
@@ -3381,12 +3754,38 @@
      "values": [
       true
      ]
+    },
+    {
+     "column": "Source",
+     "values": [
+      "fact_orders"
+     ]
+    }
+   ],
+   "title_filters": [
+    {
+     "column": "In Category",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Year Month",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Payment Method",
+     "values": [
+      true
+     ]
     }
    ],
    "caption": "Negative sentiment by feedback category",
    "title": "Negative sentiment by feedback category",
    "title_measure": null,
-   "subtitle": "Colour = points above (red) or below (blue) the all-orders share; ColorBrewer RdBu",
+   "subtitle": null,
    "dims": [
     "Feedback Category"
    ],
@@ -3397,6 +3796,17 @@
    ],
    "tooltip": [],
    "sort": "Orders",
+   "aliases": {
+    "Negative Sentiment %": "Negative share",
+    "Negative Sentiment vs All (pp)": "vs all orders (pp)"
+   },
+   "header_w": {
+    "Feedback Category": 200
+   },
+   "header_pt": {
+    "Feedback Category": 10,
+    "Measure Names": 7
+   },
    "title_pt": 10,
    "sub_pt": 7,
    "kind": "table"
@@ -3404,6 +3814,32 @@
   {
    "name": "P5 bar_campaign",
    "filters": [
+    {
+     "column": "In Year Month",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Target Audience",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Channel",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "Source",
+     "values": [
+      "fact_marketing"
+     ]
+    }
+   ],
+   "title_filters": [
     {
      "column": "In Year Month",
      "values": [
@@ -3435,13 +3871,45 @@
    ],
    "tooltip": [],
    "sort": "ROAS",
-   "title_pt": 10,
+   "header_w": {
+    "Campaign Name": 220
+   },
+   "header_pt": {
+    "Campaign Name": 9
+   },
+   "title_pt": 7,
    "sub_pt": 9,
    "kind": "bar"
   },
   {
    "name": "P5 bar_channel",
    "filters": [
+    {
+     "column": "In Year Month",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Target Audience",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Channel",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "Source",
+     "values": [
+      "fact_marketing"
+     ]
+    }
+   ],
+   "title_filters": [
     {
      "column": "In Year Month",
      "values": [
@@ -3469,9 +3937,6 @@
     "Channel"
    ],
    "measures": [
-    "Marketing Spend ₹ L",
-    "CTR",
-    "Conversion Rate",
     "ROAS"
    ],
    "tooltip": [
@@ -3480,6 +3945,16 @@
     "Conversion Rate"
    ],
    "sort": "ROAS",
+   "aliases": {
+    "Marketing Spend ₹ L": "Spend",
+    "Conversion Rate": "Conversion rate"
+   },
+   "header_w": {
+    "Channel": 136
+   },
+   "header_pt": {
+    "Channel": 9
+   },
    "title_pt": 10,
    "sub_pt": 7,
    "kind": "bar"
@@ -3523,7 +3998,7 @@
      ]
     }
    ],
-   "size": 20,
+   "size": 19,
    "label_pt": 9,
    "line_pt": 7
   },
@@ -3566,7 +4041,7 @@
      ]
     }
    ],
-   "size": 20,
+   "size": 19,
    "label_pt": 9,
    "line_pt": 7
   },
@@ -3609,7 +4084,7 @@
      ]
     }
    ],
-   "size": 20,
+   "size": 19,
    "label_pt": 9,
    "line_pt": 7
   },
@@ -3695,7 +4170,7 @@
      ]
     }
    ],
-   "size": 20,
+   "size": 19,
    "label_pt": 9,
    "line_pt": 7
   },
@@ -3706,7 +4181,7 @@
    "value": "Card Marketing Spend",
    "lines": [
     [
-     "Δ Marketing Spend · #46525F",
+     "Δ Marketing Spend",
      "#46525F"
     ]
    ],
@@ -3736,39 +4211,6 @@
   },
   {
    "kind": "title",
-   "name": "P5 ftr_text",
-   "field": "Footer Text",
-   "header": false,
-   "filters": [
-    {
-     "column": "In Year Month",
-     "values": [
-      true
-     ]
-    },
-    {
-     "column": "In Target Audience",
-     "values": [
-      true
-     ]
-    },
-    {
-     "column": "In Channel",
-     "values": [
-      true
-     ]
-    }
-   ],
-   "pt": 8,
-   "bold": false,
-   "muted": true,
-   "fields": [
-    "Footer Text (line 1)",
-    "Footer Text (line 2)"
-   ]
-  },
-  {
-   "kind": "title",
    "name": "P5 hdr_title",
    "field": "Title Marketing",
    "header": true,
@@ -3792,6 +4234,7 @@
      ]
     }
    ],
+   "detail": [],
    "pt": 12,
    "bold": true,
    "muted": false
@@ -3799,6 +4242,38 @@
   {
    "name": "P5 line_mrev",
    "filters": [
+    {
+     "column": "In Year Month",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Target Audience",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Channel",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "Source",
+     "values": [
+      "fact_marketing"
+     ]
+    },
+    {
+     "column": "Is Full Month",
+     "values": [
+      true
+     ]
+    }
+   ],
+   "title_filters": [
     {
      "column": "In Year Month",
      "values": [
@@ -3830,6 +4305,9 @@
    ],
    "tooltip": [],
    "sort": null,
+   "aliases": {
+    "Marketing Revenue ₹ L": "Attributed revenue"
+   },
    "title_pt": 10,
    "sub_pt": 9,
    "kind": "line",
@@ -3838,6 +4316,38 @@
   {
    "name": "P5 line_spend",
    "filters": [
+    {
+     "column": "In Year Month",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Target Audience",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Channel",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "Source",
+     "values": [
+      "fact_marketing"
+     ]
+    },
+    {
+     "column": "Is Full Month",
+     "values": [
+      true
+     ]
+    }
+   ],
+   "title_filters": [
     {
      "column": "In Year Month",
      "values": [
@@ -3869,6 +4379,9 @@
    ],
    "tooltip": [],
    "sort": null,
+   "aliases": {
+    "Marketing Spend ₹ L": "Spend"
+   },
    "title_pt": 10,
    "sub_pt": 9,
    "kind": "line",
@@ -3877,6 +4390,32 @@
   {
    "name": "P5 mx_ca",
    "filters": [
+    {
+     "column": "In Year Month",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Target Audience",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "In Channel",
+     "values": [
+      true
+     ]
+    },
+    {
+     "column": "Source",
+     "values": [
+      "fact_marketing"
+     ]
+    }
+   ],
+   "title_filters": [
     {
      "column": "In Year Month",
      "values": [
@@ -3909,23 +4448,16 @@
    ],
    "tooltip": [],
    "sort": null,
+   "header_w": {
+    "Channel": 148
+   },
+   "header_pt": {
+    "Channel": 10,
+    "Target Audience": 7
+   },
    "title_pt": 10,
    "sub_pt": 7,
    "kind": "heatmap"
-  },
-  {
-   "kind": "title",
-   "name": "P6 ftr_text",
-   "field": "Footer Text",
-   "header": false,
-   "filters": [],
-   "pt": 8,
-   "bold": false,
-   "muted": true,
-   "fields": [
-    "Footer Text (line 1)",
-    "Footer Text (line 2)"
-   ]
   },
   {
    "kind": "title",
@@ -3933,13 +4465,29 @@
    "field": "Title Insights",
    "header": true,
    "filters": [],
+   "detail": [],
    "pt": 15,
    "bold": true,
    "muted": false
   },
   {
    "name": "P7 bar_levers",
-   "filters": [],
+   "filters": [
+    {
+     "column": "Source",
+     "values": [
+      "Levers"
+     ]
+    },
+    {
+     "column": "Lever Type",
+     "values": [
+      "Exposure removed (combined)"
+     ],
+     "exclude": true
+    }
+   ],
+   "title_filters": [],
    "caption": "Late deliveries and low ratings are the biggest levers",
    "title": "Late deliveries and low ratings are the biggest levers",
    "title_measure": null,
@@ -3948,13 +4496,22 @@
     "Lever Label"
    ],
    "measures": [
-    "Lever Value % of Revenue",
     "Lever Value ₹ L"
    ],
    "tooltip": [
     "Lever Value % of Revenue"
    ],
    "sort": "Lever Value ₹ L",
+   "aliases": {
+    "Lever Value % of Revenue": "% of last-12-month revenue",
+    "Lever Value ₹ L": "Annual value"
+   },
+   "header_w": {
+    "Lever Label": 400
+   },
+   "header_pt": {
+    "Lever Label": 7
+   },
    "title_pt": 10,
    "sub_pt": 8,
    "kind": "bar"
@@ -3966,12 +4523,12 @@
    "value": "Card Backtest",
    "lines": [
     [
-     "Δ Backtest · #46525F",
+     "Δ Backtest",
      "#46525F"
     ]
    ],
    "filters": [],
-   "size": 20,
+   "size": 17,
    "label_pt": 9,
    "line_pt": 9
   },
@@ -3995,7 +4552,7 @@
     ]
    ],
    "filters": [],
-   "size": 20,
+   "size": 17,
    "label_pt": 9,
    "line_pt": 9
   },
@@ -4006,7 +4563,7 @@
    "value": "Card Lever Exposure",
    "lines": [
     [
-     "Δ Lever Exposure · #46525F",
+     "Δ Lever Exposure",
      "#46525F"
     ]
    ],
@@ -4022,7 +4579,7 @@
    "value": "Card F25 Range",
    "lines": [
     [
-     "Δ F25 Range · #46525F",
+     "Δ F25 Range",
      "#46525F"
     ]
    ],
@@ -4038,7 +4595,7 @@
    "value": "Card F25 vs LTM",
    "lines": [
     [
-     "Δ F25 vs LTM · #46525F",
+     "Δ F25 vs LTM",
      "#46525F"
     ]
    ],
@@ -4049,35 +4606,30 @@
   },
   {
    "kind": "title",
-   "name": "P7 ftr_text",
-   "field": "Footer Text",
-   "header": false,
-   "filters": [],
-   "pt": 8,
-   "bold": false,
-   "muted": true,
-   "fields": [
-    "Footer Text (line 1)",
-    "Footer Text (line 2)"
-   ]
-  },
-  {
-   "kind": "title",
    "name": "P7 hdr_title",
    "field": "Title Forecast",
    "header": true,
    "filters": [],
+   "detail": [],
    "pt": 15,
    "bold": true,
    "muted": false
   },
   {
    "name": "P7 line_forecast",
-   "filters": [],
+   "filters": [
+    {
+     "column": "Source",
+     "values": [
+      "Forecast"
+     ]
+    }
+   ],
+   "title_filters": [],
    "caption": "Revenue is forecast flat at the last full month's level, ₹ lakh a month",
    "title": "Revenue is forecast flat at the last full month's level, ₹ lakh a month",
    "title_measure": null,
-   "subtitle": "Actual Apr 2023 to Oct 2024, forecast Nov 2024 to Dec 2025, dashed lines = 80% band  ·  partial months left out",
+   "subtitle": "Actual Apr 2023 to Oct 2024, forecast Nov 2024 to Dec 2025, grey lines = 80% band  ·  partial months left out",
    "dims": [
     "Month Start"
    ],
@@ -4089,14 +4641,48 @@
    ],
    "tooltip": [],
    "sort": null,
+   "aliases": {
+    "Fcst Actual ₹ L": "Actual",
+    "Fcst Forecast ₹ L": "Forecast",
+    "Fcst Low ₹ L": "Low case (80%)",
+    "Fcst High ₹ L": "High case (80%)"
+   },
    "title_pt": 10,
    "sub_pt": 9,
    "kind": "line",
-   "x": "MONTHTRUNC(Month Start)"
+   "x": "MONTHTRUNC(Month Start)",
+   "colors": {
+    "Fcst Actual ₹ L": "#0C831F",
+    "Fcst Forecast ₹ L": "#B98300",
+    "Fcst Low ₹ L": "#A9B4BC",
+    "Fcst High ₹ L": "#A9B4BC"
+   },
+   "legend": [
+    [
+     "Actual",
+     "#0C831F"
+    ],
+    [
+     "Forecast",
+     "#B98300"
+    ],
+    [
+     "80% band",
+     "#A9B4BC"
+    ]
+   ]
   },
   {
    "name": "P8 bar_cat_status",
-   "filters": [],
+   "filters": [
+    {
+     "column": "Source",
+     "values": [
+      "fact_orders"
+     ]
+    }
+   ],
+   "title_filters": [],
    "caption": "Orders by delivery status",
    "title": "Orders by delivery status",
    "title_measure": null,
@@ -4109,6 +4695,12 @@
    ],
    "tooltip": [],
    "sort": null,
+   "header_w": {
+    "Delivery Status": 220
+   },
+   "header_pt": {
+    "Delivery Status": 9
+   },
    "title_pt": 10,
    "sub_pt": 9,
    "kind": "bar"
@@ -4133,7 +4725,7 @@
     ]
    ],
    "filters": [],
-   "size": 20,
+   "size": 17,
    "label_pt": 9,
    "line_pt": 9
   },
@@ -4157,7 +4749,7 @@
     ]
    ],
    "filters": [],
-   "size": 20,
+   "size": 18,
    "label_pt": 9,
    "line_pt": 8
   },
@@ -4181,7 +4773,7 @@
     ]
    ],
    "filters": [],
-   "size": 20,
+   "size": 18,
    "label_pt": 9,
    "line_pt": 8
   },
@@ -4205,7 +4797,7 @@
     ]
    ],
    "filters": [],
-   "size": 20,
+   "size": 17,
    "label_pt": 9,
    "line_pt": 9
   },
@@ -4229,13 +4821,27 @@
     ]
    ],
    "filters": [],
-   "size": 20,
+   "size": 17,
    "label_pt": 9,
    "line_pt": 9
   },
   {
    "name": "P8 col_cat_month",
-   "filters": [],
+   "filters": [
+    {
+     "column": "Source",
+     "values": [
+      "fact_orders"
+     ]
+    },
+    {
+     "column": "Is Full Month",
+     "values": [
+      true
+     ]
+    }
+   ],
+   "title_filters": [],
    "caption": "Line value by month, ₹ lakh",
    "title": "Line value by month, ₹ lakh",
    "title_measure": null,
@@ -4248,23 +4854,13 @@
    ],
    "tooltip": [],
    "sort": null,
+   "aliases": {
+    "Line Value ₹ L": "Line value"
+   },
    "title_pt": 10,
    "sub_pt": 9,
-   "kind": "column"
-  },
-  {
-   "kind": "title",
-   "name": "P8 ftr_text",
-   "field": "Footer Text",
-   "header": false,
-   "filters": [],
-   "pt": 8,
-   "bold": false,
-   "muted": true,
-   "fields": [
-    "Footer Text (line 1)",
-    "Footer Text (line 2)"
-   ]
+   "kind": "column",
+   "label": false
   },
   {
    "kind": "title",
@@ -4272,13 +4868,28 @@
    "field": "Title Category Detail",
    "header": true,
    "filters": [],
+   "detail": [],
    "pt": 15,
    "bold": true,
    "muted": false
   },
   {
    "name": "P8 tbl_products",
-   "filters": [],
+   "filters": [
+    {
+     "column": "Source",
+     "values": [
+      "fact_orders",
+      "dim_product"
+     ]
+    },
+    {
+     "column": "Product Label",
+     "top": 8,
+     "by": "SUM(Line Amount)"
+    }
+   ],
+   "title_filters": [],
    "caption": "Top 8 products in the category",
    "title": "Top 8 products in the category",
    "title_measure": null,
@@ -4294,13 +4905,33 @@
    ],
    "tooltip": [],
    "sort": "Line Value ₹ L",
+   "aliases": {
+    "Line Value ₹ L": "Line value",
+    "Avg Margin %": "Margin",
+    "On-Time %": "On time",
+    "Avg Rating": "Rating"
+   },
+   "header_w": {
+    "Product Label": 294
+   },
+   "header_pt": {
+    "Product Label": 10
+   },
    "title_pt": 10,
    "sub_pt": 9,
    "kind": "table"
   },
   {
    "name": "P9 bar_camp_aud",
-   "filters": [],
+   "filters": [
+    {
+     "column": "Source",
+     "values": [
+      "fact_marketing"
+     ]
+    }
+   ],
+   "title_filters": [],
    "caption": "ROAS by target audience",
    "title": "ROAS by target audience",
    "title_measure": null,
@@ -4313,13 +4944,27 @@
    ],
    "tooltip": [],
    "sort": "ROAS",
+   "header_w": {
+    "Target Audience": 108
+   },
+   "header_pt": {
+    "Target Audience": 9
+   },
    "title_pt": 10,
    "sub_pt": 9,
    "kind": "bar"
   },
   {
    "name": "P9 bar_camp_channel",
-   "filters": [],
+   "filters": [
+    {
+     "column": "Source",
+     "values": [
+      "fact_marketing"
+     ]
+    }
+   ],
+   "title_filters": [],
    "caption": "ROAS by channel",
    "title": "ROAS by channel",
    "title_measure": null,
@@ -4332,6 +4977,12 @@
    ],
    "tooltip": [],
    "sort": "ROAS",
+   "header_w": {
+    "Channel": 136
+   },
+   "header_pt": {
+    "Channel": 9
+   },
    "title_pt": 10,
    "sub_pt": 9,
    "kind": "bar"
@@ -4356,7 +5007,7 @@
     ]
    ],
    "filters": [],
-   "size": 20,
+   "size": 18,
    "label_pt": 9,
    "line_pt": 8
   },
@@ -4380,7 +5031,7 @@
     ]
    ],
    "filters": [],
-   "size": 20,
+   "size": 18,
    "label_pt": 9,
    "line_pt": 8
   },
@@ -4404,7 +5055,7 @@
     ]
    ],
    "filters": [],
-   "size": 20,
+   "size": 17,
    "label_pt": 9,
    "line_pt": 9
   },
@@ -4428,7 +5079,7 @@
     ]
    ],
    "filters": [],
-   "size": 20,
+   "size": 17,
    "label_pt": 9,
    "line_pt": 9
   },
@@ -4439,28 +5090,14 @@
    "value": "Card Marketing Spend",
    "lines": [
     [
-     "Δ Marketing Spend · #46525F",
+     "Δ Marketing Spend",
      "#46525F"
     ]
    ],
    "filters": [],
-   "size": 20,
+   "size": 17,
    "label_pt": 9,
    "line_pt": 9
-  },
-  {
-   "kind": "title",
-   "name": "P9 ftr_text",
-   "field": "Footer Text",
-   "header": false,
-   "filters": [],
-   "pt": 8,
-   "bold": false,
-   "muted": true,
-   "fields": [
-    "Footer Text (line 1)",
-    "Footer Text (line 2)"
-   ]
   },
   {
    "kind": "title",
@@ -4468,13 +5105,28 @@
    "field": "Title Campaign Detail",
    "header": true,
    "filters": [],
+   "detail": [],
    "pt": 15,
    "bold": true,
    "muted": false
   },
   {
    "name": "P9 line_camp_month",
-   "filters": [],
+   "filters": [
+    {
+     "column": "Source",
+     "values": [
+      "fact_marketing"
+     ]
+    },
+    {
+     "column": "Is Full Month",
+     "values": [
+      true
+     ]
+    }
+   ],
+   "title_filters": [],
    "caption": "Spend and attributed revenue by month, ₹ lakh",
    "title": "Spend and attributed revenue by month, ₹ lakh",
    "title_measure": null,
@@ -4488,10 +5140,28 @@
    ],
    "tooltip": [],
    "sort": null,
+   "aliases": {
+    "Marketing Spend ₹ L": "Spend",
+    "Marketing Revenue ₹ L": "Attributed revenue"
+   },
    "title_pt": 10,
    "sub_pt": 9,
    "kind": "line",
-   "x": "MONTHTRUNC(Month Start)"
+   "x": "MONTHTRUNC(Month Start)",
+   "colors": {
+    "Marketing Spend ₹ L": "#0C831F",
+    "Marketing Revenue ₹ L": "#B98300"
+   },
+   "legend": [
+    [
+     "Spend",
+     "#0C831F"
+    ],
+    [
+     "Attributed revenue",
+     "#B98300"
+    ]
+   ]
   },
   {
    "kind": "card",
@@ -4522,7 +5192,7 @@
    "value": "Card Avg Rating",
    "lines": [],
    "filters": [],
-   "size": 13,
+   "size": 11,
    "label_pt": 9,
    "line_pt": 9
   },
@@ -4539,7 +5209,21 @@
   },
   {
    "name": "P10 tip_line",
-   "filters": [],
+   "filters": [
+    {
+     "column": "Source",
+     "values": [
+      "fact_orders"
+     ]
+    },
+    {
+     "column": "Is Full Month",
+     "values": [
+      true
+     ]
+    }
+   ],
+   "title_filters": [],
    "caption": "Line value by month, ₹ lakh",
    "title": "Line value by month, ₹ lakh",
    "title_measure": null,
@@ -4552,6 +5236,9 @@
    ],
    "tooltip": [],
    "sort": null,
+   "aliases": {
+    "Line Value ₹ L": "Line value by month, ₹ lakh"
+   },
    "title_pt": 10,
    "sub_pt": 9,
    "kind": "line",
@@ -4603,7 +5290,21 @@
   },
   {
    "name": "P11 tip_line",
-   "filters": [],
+   "filters": [
+    {
+     "column": "Source",
+     "values": [
+      "fact_marketing"
+     ]
+    },
+    {
+     "column": "Is Full Month",
+     "values": [
+      true
+     ]
+    }
+   ],
+   "title_filters": [],
    "caption": "ROAS by month",
    "title": "ROAS by month",
    "title_measure": null,
@@ -4616,6 +5317,9 @@
    ],
    "tooltip": [],
    "sort": null,
+   "aliases": {
+    "ROAS": "ROAS by month"
+   },
    "title_pt": 10,
    "sub_pt": 9,
    "kind": "line",
@@ -4643,22 +5347,22 @@
         "type": "sheet",
         "sheet": "P1 hdr_title",
         "header": true,
-        "fixed_size": 822
+        "fixed_size": 712
        },
        {
         "type": "paramctrl",
-        "parameter": "p Year Month",
-        "fixed_size": 140
+        "parameter": "Select Year Month",
+        "fixed_size": 177
        },
        {
         "type": "paramctrl",
-        "parameter": "p Category",
+        "parameter": "Select Category",
         "fixed_size": 178
        },
        {
         "type": "paramctrl",
-        "parameter": "p Payment Method",
-        "fixed_size": 140
+        "parameter": "Select Payment Method",
+        "fixed_size": 213
        }
       ],
       "fixed_size": 72
@@ -4720,6 +5424,9 @@
           "title": null,
           "title_measure": "Title Monthly Trend",
           "subtitle": "₹ lakh per month  ·  Mar 2023 and Nov 2024 are partial months and are left out",
+          "title_pt": 9,
+          "sub_pt": 9,
+          "legend": null,
           "fixed_size": 261
          },
          {
@@ -4728,6 +5435,9 @@
           "title": "Revenue by order experience, ₹ lakh",
           "title_measure": null,
           "subtitle": "Poor experience = late (over 5 minutes) or rated 1-2 stars; the first three bars are at risk",
+          "title_pt": 10,
+          "sub_pt": 8,
+          "legend": null,
           "fixed_size": 236
          }
         ],
@@ -4739,20 +5449,24 @@
         "title": "Line value by category, ₹ lakh",
         "title_measure": null,
         "subtitle": "Item lines only; hover for detail, right-click to drill through",
+        "title_pt": 10,
+        "sub_pt": 7,
+        "legend": null,
         "fixed_size": 498
        }
       ],
-      "fixed_size": 497
+      "fixed_size": 479
      },
      {
       "type": "container",
       "direction": "horizontal",
       "children": [
        {
-        "type": "sheet",
-        "sheet": "P1 ftr_text",
-        "header": false,
-        "fixed_size": 580
+        "type": "text",
+        "text": "Blinkit sales (Kaggle, synthetic) · Mar 2023 to Nov 2024 · INR assumed · refreshed 28 Nov 2026",
+        "small": true,
+        "fixed_size": 454,
+        "pt": 8
        },
        {
         "type": "nav",
@@ -4787,10 +5501,10 @@
          ]
         ],
         "current": "1 Overview",
-        "fixed_size": 700
+        "fixed_size": 826
        }
       ],
-      "fixed_size": 38
+      "fixed_size": 56
      }
     ]
    },
@@ -4817,22 +5531,22 @@
         "type": "sheet",
         "sheet": "P2 hdr_title",
         "header": true,
-        "fixed_size": 822
+        "fixed_size": 712
        },
        {
         "type": "paramctrl",
-        "parameter": "p Year Month",
-        "fixed_size": 140
+        "parameter": "Select Year Month",
+        "fixed_size": 177
        },
        {
         "type": "paramctrl",
-        "parameter": "p Category",
+        "parameter": "Select Category",
         "fixed_size": 178
        },
        {
         "type": "paramctrl",
-        "parameter": "p Payment Method",
-        "fixed_size": 140
+        "parameter": "Select Payment Method",
+        "fixed_size": 213
        }
       ],
       "fixed_size": 72
@@ -4884,6 +5598,9 @@
         "title": "Line value by category, ₹ lakh",
         "title_measure": null,
         "subtitle": "Right-click a category to drill through to its detail page",
+        "title_pt": 10,
+        "sub_pt": 7,
+        "legend": null,
         "fixed_size": 462
        },
        {
@@ -4900,6 +5617,9 @@
             "title": "Top 5 products by line value, ₹ lakh",
             "title_measure": null,
             "subtitle": null,
+            "title_pt": 9,
+            "sub_pt": 9,
+            "legend": null,
             "fixed_size": 404
            },
            {
@@ -4908,6 +5628,9 @@
             "title": "Order revenue by payment method, ₹ lakh",
             "title_measure": null,
             "subtitle": null,
+            "title_pt": 8,
+            "sub_pt": 9,
+            "legend": null,
             "fixed_size": 414
            }
           ],
@@ -4919,23 +5642,27 @@
           "title": "Line value by category, last 12 full months, ₹ lakh (darker = more)",
           "title_measure": null,
           "subtitle": null,
+          "title_pt": 10,
+          "sub_pt": 9,
+          "legend": null,
           "fixed_size": 306
          }
         ],
         "fixed_size": 818
        }
       ],
-      "fixed_size": 497
+      "fixed_size": 479
      },
      {
       "type": "container",
       "direction": "horizontal",
       "children": [
        {
-        "type": "sheet",
-        "sheet": "P2 ftr_text",
-        "header": false,
-        "fixed_size": 580
+        "type": "text",
+        "text": "Blinkit sales (Kaggle, synthetic) · Mar 2023 to Nov 2024 · INR assumed · refreshed 28 Nov 2026",
+        "small": true,
+        "fixed_size": 454,
+        "pt": 8
        },
        {
         "type": "nav",
@@ -4970,10 +5697,10 @@
          ]
         ],
         "current": "2 Sales",
-        "fixed_size": 700
+        "fixed_size": 826
        }
       ],
-      "fixed_size": 38
+      "fixed_size": 56
      }
     ]
    },
@@ -5000,22 +5727,22 @@
         "type": "sheet",
         "sheet": "P3 hdr_title",
         "header": true,
-        "fixed_size": 822
+        "fixed_size": 712
        },
        {
         "type": "paramctrl",
-        "parameter": "p Year Month",
-        "fixed_size": 140
+        "parameter": "Select Year Month",
+        "fixed_size": 177
        },
        {
         "type": "paramctrl",
-        "parameter": "p Category",
+        "parameter": "Select Category",
         "fixed_size": 178
        },
        {
         "type": "paramctrl",
-        "parameter": "p Payment Method",
-        "fixed_size": 140
+        "parameter": "Select Payment Method",
+        "fixed_size": 213
        }
       ],
       "fixed_size": 72
@@ -5067,6 +5794,22 @@
         "title": "Delivery status by month, share of orders",
         "title_measure": null,
         "subtitle": "Full months only  ·  one scale from 0 to 100%",
+        "title_pt": 10,
+        "sub_pt": 9,
+        "legend": [
+         [
+          "On time",
+          "#0C831F"
+         ],
+         [
+          "Slightly delayed",
+          "#B98300"
+         ],
+         [
+          "Significantly delayed",
+          "#C0392B"
+         ]
+        ],
         "fixed_size": 640
        },
        {
@@ -5075,6 +5818,9 @@
         "title": "Orders by minutes late, 5-minute bands",
         "title_measure": null,
         "subtitle": "Source minutes late run from -5 to 30; up to 5 minutes counts as on time",
+        "title_pt": 10,
+        "sub_pt": 8,
+        "legend": null,
         "fixed_size": 640
        }
       ],
@@ -5090,25 +5836,30 @@
         "title": "Late share by hour of day",
         "title_measure": null,
         "subtitle": "Share of orders in each hour delivered more than 5 minutes late; no peak hour",
+        "title_pt": 10,
+        "sub_pt": 7,
+        "legend": null,
         "fixed_size": 640
        },
        {
         "type": "text",
-        "text": "What this tells us (all orders)Promise kept: 69.4% arrive within 5 minutes; 30.6% are late by 14.5 min.Delays are short: 21% are 6-15 minutes late, 10% are 16-30 minutes late.No peak hour: the late share stays between 23% and 37% in every hour.Reasons are empty: the only delay reason is 'Traffic', also set on 1,568 on-time orders.Action: size the 5-point late-share lever on page 7.",
-        "fixed_size": 640
+        "text": "What this tells us (all orders)\nPromise kept: 69.4% arrive within 5 minutes; 30.6% are late by 14.5 min.\n\nDelays are short: 21% are 6-15 minutes late, 10% are 16-30 minutes late.\n\nNo peak hour: the late share stays between 23% and 37% in every hour.\n\nReasons are empty: the only delay reason is 'Traffic', also set on 1,568 on-time orders.\n\nAction: size the 5-point late-share lever on page 7.",
+        "fixed_size": 640,
+        "pt": 7
        }
       ],
-      "fixed_size": 250
+      "fixed_size": 232
      },
      {
       "type": "container",
       "direction": "horizontal",
       "children": [
        {
-        "type": "sheet",
-        "sheet": "P3 ftr_text",
-        "header": false,
-        "fixed_size": 580
+        "type": "text",
+        "text": "Blinkit sales (Kaggle, synthetic) · Mar 2023 to Nov 2024 · INR assumed · refreshed 28 Nov 2026",
+        "small": true,
+        "fixed_size": 454,
+        "pt": 8
        },
        {
         "type": "nav",
@@ -5143,10 +5894,10 @@
          ]
         ],
         "current": "3 Delivery",
-        "fixed_size": 700
+        "fixed_size": 826
        }
       ],
-      "fixed_size": 38
+      "fixed_size": 56
      }
     ]
    },
@@ -5173,22 +5924,22 @@
         "type": "sheet",
         "sheet": "P4 hdr_title",
         "header": true,
-        "fixed_size": 822
+        "fixed_size": 712
        },
        {
         "type": "paramctrl",
-        "parameter": "p Year Month",
-        "fixed_size": 140
+        "parameter": "Select Year Month",
+        "fixed_size": 177
        },
        {
         "type": "paramctrl",
-        "parameter": "p Category",
+        "parameter": "Select Category",
         "fixed_size": 178
        },
        {
         "type": "paramctrl",
-        "parameter": "p Payment Method",
-        "fixed_size": 140
+        "parameter": "Select Payment Method",
+        "fixed_size": 213
        }
       ],
       "fixed_size": 72
@@ -5240,6 +5991,9 @@
         "title": "Orders by star rating",
         "title_measure": null,
         "subtitle": "1 to 5 stars; counts on the bars",
+        "title_pt": 10,
+        "sub_pt": 9,
+        "legend": null,
         "fixed_size": 430
        },
        {
@@ -5248,6 +6002,9 @@
         "title": "Average rating by delivery status",
         "title_measure": null,
         "subtitle": "Axis from 0 to 5 stars; the bars are almost equal",
+        "title_pt": 10,
+        "sub_pt": 8,
+        "legend": null,
         "fixed_size": 420
        },
        {
@@ -5256,6 +6013,9 @@
         "title": "Customers by order history",
         "title_measure": null,
         "subtitle": "Customers with orders: one order (New) or 2+ (Repeat)",
+        "title_pt": 10,
+        "sub_pt": 7,
+        "legend": null,
         "fixed_size": 430
        }
       ],
@@ -5270,7 +6030,10 @@
         "sheet": "P4 mx_sent",
         "title": "Negative sentiment by feedback category",
         "title_measure": null,
-        "subtitle": "Colour = points above (red) or below (blue) the all-orders share; ColorBrewer RdBu",
+        "subtitle": null,
+        "title_pt": 10,
+        "sub_pt": 7,
+        "legend": null,
         "fixed_size": 640
        },
        {
@@ -5279,20 +6042,24 @@
         "title": null,
         "title_measure": "Title Revenue at Risk",
         "subtitle": "Revenue of orders in each poor-experience class, ₹ lakh (good experience left out)",
+        "title_pt": 9,
+        "sub_pt": 7,
+        "legend": null,
         "fixed_size": 640
        }
       ],
-      "fixed_size": 250
+      "fixed_size": 232
      },
      {
       "type": "container",
       "direction": "horizontal",
       "children": [
        {
-        "type": "sheet",
-        "sheet": "P4 ftr_text",
-        "header": false,
-        "fixed_size": 580
+        "type": "text",
+        "text": "Blinkit sales (Kaggle, synthetic) · Mar 2023 to Nov 2024 · INR assumed · refreshed 28 Nov 2026",
+        "small": true,
+        "fixed_size": 454,
+        "pt": 8
        },
        {
         "type": "nav",
@@ -5327,10 +6094,10 @@
          ]
         ],
         "current": "4 Experience",
-        "fixed_size": 700
+        "fixed_size": 826
        }
       ],
-      "fixed_size": 38
+      "fixed_size": 56
      }
     ]
    },
@@ -5357,22 +6124,22 @@
         "type": "sheet",
         "sheet": "P5 hdr_title",
         "header": true,
-        "fixed_size": 832
+        "fixed_size": 731
        },
        {
         "type": "paramctrl",
-        "parameter": "p Channel",
-        "fixed_size": 140
-       },
-       {
-        "type": "paramctrl",
-        "parameter": "p Target Audience",
-        "fixed_size": 158
-       },
-       {
-        "type": "paramctrl",
-        "parameter": "p Year Month",
+        "parameter": "Select Channel",
         "fixed_size": 150
+       },
+       {
+        "type": "paramctrl",
+        "parameter": "Select Target Audience",
+        "fixed_size": 222
+       },
+       {
+        "type": "paramctrl",
+        "parameter": "Select Year Month",
+        "fixed_size": 177
        }
       ],
       "fixed_size": 72
@@ -5430,6 +6197,9 @@
         "title": "ROAS by channel",
         "title_measure": null,
         "subtitle": "Revenue per ₹1 spent; hover for CTR and spend",
+        "title_pt": 10,
+        "sub_pt": 7,
+        "legend": null,
         "fixed_size": 392
        },
        {
@@ -5438,6 +6208,9 @@
         "title": "ROAS by channel and audience",
         "title_measure": null,
         "subtitle": "Darker = higher ROAS; Everyone = campaigns aimed at all users",
+        "title_pt": 10,
+        "sub_pt": 7,
+        "legend": null,
         "fixed_size": 462
        },
        {
@@ -5446,10 +6219,13 @@
         "title": "ROAS by campaign, right-click to drill through",
         "title_measure": null,
         "subtitle": null,
+        "title_pt": 7,
+        "sub_pt": 9,
+        "legend": null,
         "fixed_size": 426
        }
       ],
-      "fixed_size": 301
+      "fixed_size": 283
      },
      {
       "type": "container",
@@ -5461,6 +6237,9 @@
         "title": "Marketing spend by month, ₹ lakh",
         "title_measure": null,
         "subtitle": "Full months only; own scale, axis not from zero (no dual axis)",
+        "title_pt": 10,
+        "sub_pt": 9,
+        "legend": null,
         "fixed_size": 640
        },
        {
@@ -5469,6 +6248,9 @@
         "title": "Attributed revenue by month, ₹ lakh",
         "title_measure": null,
         "subtitle": "Full months only; own scale, axis not from zero",
+        "title_pt": 10,
+        "sub_pt": 9,
+        "legend": null,
         "fixed_size": 640
        }
       ],
@@ -5479,10 +6261,11 @@
       "direction": "horizontal",
       "children": [
        {
-        "type": "sheet",
-        "sheet": "P5 ftr_text",
-        "header": false,
-        "fixed_size": 580
+        "type": "text",
+        "text": "Blinkit sales (Kaggle, synthetic) · Mar 2023 to Nov 2024 · INR assumed · refreshed 28 Nov 2026",
+        "small": true,
+        "fixed_size": 454,
+        "pt": 8
        },
        {
         "type": "nav",
@@ -5517,10 +6300,10 @@
          ]
         ],
         "current": "5 Marketing",
-        "fixed_size": 700
+        "fixed_size": 826
        }
       ],
-      "fixed_size": 38
+      "fixed_size": 56
      }
     ]
    },
@@ -5551,26 +6334,29 @@
       "children": [
        {
         "type": "text",
-        "text": "Five findings and the next step1. Sales are flat. ₹1.10 Cr from 5,000 orders, about 255 a month; full months run ₹5.05 L to ₹6.23 L and Apr to Oct 2024 sits 4.5% below 2023.2. Categories are evenly spread. Dairy & Breakfast leads with 12.9% of line value and the top 3 hold 36%; the smallest, Instant & Frozen Food, has 6.2%.3. One delivery in three misses the promise. 30.6% of orders are more than 5 minutes late, by 14.5 minutes on average; 69.4% arrive on time.4. Late delivery does not move the rating. Late orders average 3.37 stars against 3.33 on time, yet ₹50.42 L (46% of revenue) sits in poor-experience orders: 53% late only, 33% low rating only, 14% both.5. Channels return almost the same. Portfolio ROAS is 1.97x; Email 2.05x to App 1.92x, a gap of +0.05 to +0.21x (bootstrap 95%). Attributed revenue is 2.9x order revenue, so it cannot be tied to orders.Do next. Cut late deliveries by 5 points first (₹2.64 L a year of revenue no longer exposed), then test the Email shift (page 7).",
-        "fixed_size": 640
+        "text": "Five findings and the next step\n1. Sales are flat. ₹1.10 Cr from 5,000 orders, about 255 a month; full months run ₹5.05 L to ₹6.23 L and Apr to Oct 2024 sits 4.5% below 2023.\n\n2. Categories are evenly spread. Dairy & Breakfast leads with 12.9% of line value and the top 3 hold 36%; the smallest, Instant & Frozen Food, has 6.2%.\n\n3. One delivery in three misses the promise. 30.6% of orders are more than 5 minutes late, by 14.5 minutes on average; 69.4% arrive on time.\n\n4. Late delivery does not move the rating. Late orders average 3.37 stars against 3.33 on time, yet ₹50.42 L (46% of revenue) sits in poor-experience orders: 53% late only, 33% low rating only, 14% both.\n\n5. Channels return almost the same. Portfolio ROAS is 1.97x; Email 2.05x to App 1.92x, a gap of +0.05 to +0.21x (bootstrap 95%). Attributed revenue is 2.9x order revenue, so it cannot be tied to orders.\n\nDo next. Cut late deliveries by 5 points first (₹2.64 L a year of revenue no longer exposed), then test the Email shift (page 7).",
+        "fixed_size": 640,
+        "pt": 9
        },
        {
         "type": "text",
-        "text": "Data notes and definitionsSynthetic data. Flat distributions, 25 feedback sentences, one item per order: read patterns as illustrations, not Blinkit's real performance.Revenue vs line value. Revenue is the order total (₹1.10 Cr). Item lines (quantity x unit price) total ₹49.72 L and match the order total on 1 of 5,000 orders, so categories use line value.Partial months. Mar 2023 (120 orders) and Nov 2024 (30 orders) are left out of trends, YoY and the forecast.Delivery. Minutes late are measured against the promise; On Time allows up to 5 minutes late; the only delay reason is Traffic.Customers. 2,172 of 2,500 customers order; stored lifetime orders and registration dates are unreliable, so customer metrics come from orders.Marketing. ROAS is recomputed as revenue / spend because the stored ROAS does not match; marketing has no key to orders.Inventory. The monthly file is used (the daily file shows a 54% damage rate); there are no stock levels, so only the damage rate is reported.Privacy and currency. Name, email, phone and address were dropped before loading. Currency is assumed to be INR.Forecast. A naive level model chosen by rolling backtest (MAPE 2.8%), 80% band ±5.0% a month: a baseline, not a prediction.",
-        "fixed_size": 640
+        "text": "Data notes and definitions\nSynthetic data. Flat distributions, 25 feedback sentences, one item per order: read patterns as illustrations, not Blinkit's real performance.\n\nRevenue vs line value. Revenue is the order total (₹1.10 Cr). Item lines (quantity x unit price) total ₹49.72 L and match the order total on 1 of 5,000 orders, so categories use line value.\n\nPartial months. Mar 2023 (120 orders) and Nov 2024 (30 orders) are left out of trends, YoY and the forecast.\n\nDelivery. Minutes late are measured against the promise; On Time allows up to 5 minutes late; the only delay reason is Traffic.\n\nCustomers. 2,172 of 2,500 customers order; stored lifetime orders and registration dates are unreliable, so customer metrics come from orders.\n\nMarketing. ROAS is recomputed as revenue / spend because the stored ROAS does not match; marketing has no key to orders.\n\nInventory. The monthly file is used (the daily file shows a 54% damage rate); there are no stock levels, so only the damage rate is reported.\n\nPrivacy and currency. Name, email, phone and address were dropped before loading. Currency is assumed to be INR.\n\nForecast. A naive level model chosen by rolling backtest (MAPE 2.8%), 80% band ±5.0% a month: a baseline, not a prediction.",
+        "fixed_size": 640,
+        "pt": 7
        }
       ],
-      "fixed_size": 621
+      "fixed_size": 603
      },
      {
       "type": "container",
       "direction": "horizontal",
       "children": [
        {
-        "type": "sheet",
-        "sheet": "P6 ftr_text",
-        "header": false,
-        "fixed_size": 580
+        "type": "text",
+        "text": "Blinkit sales (Kaggle, synthetic) · Mar 2023 to Nov 2024 · INR assumed · refreshed 28 Nov 2026",
+        "small": true,
+        "fixed_size": 454,
+        "pt": 8
        },
        {
         "type": "nav",
@@ -5605,10 +6391,10 @@
          ]
         ],
         "current": "6 Insights",
-        "fixed_size": 700
+        "fixed_size": 826
        }
       ],
-      "fixed_size": 38
+      "fixed_size": 56
      }
     ]
    },
@@ -5675,7 +6461,23 @@
       "sheet": "P7 line_forecast",
       "title": "Revenue is forecast flat at the last full month's level, ₹ lakh a month",
       "title_measure": null,
-      "subtitle": "Actual Apr 2023 to Oct 2024, forecast Nov 2024 to Dec 2025, dashed lines = 80% band  ·  partial months left out",
+      "subtitle": "Actual Apr 2023 to Oct 2024, forecast Nov 2024 to Dec 2025, grey lines = 80% band  ·  partial months left out",
+      "title_pt": 10,
+      "sub_pt": 9,
+      "legend": [
+       [
+        "Actual",
+        "#0C831F"
+       ],
+       [
+        "Forecast",
+        "#B98300"
+       ],
+       [
+        "80% band",
+        "#A9B4BC"
+       ]
+      ],
       "fixed_size": 237
      },
      {
@@ -5688,25 +6490,30 @@
         "title": "Late deliveries and low ratings are the biggest levers",
         "title_measure": null,
         "subtitle": "Annual value, ₹ lakh  ·  the label names the value type (combined scenario: see card)",
+        "title_pt": 10,
+        "sub_pt": 8,
+        "legend": null,
         "fixed_size": 714
        },
        {
         "type": "text",
-        "text": "Levers and their assumptions (all data)1. Late deliveries -5 points: ₹2.64 L of revenue no longer at risk (low confidence).2. Low ratings -5 points: ₹2.31 L no longer at risk (low confidence).3. Shift 20% of App spend to Email: ₹67,456 more attributed revenue.4. Stock damage -0.5 points: ₹43,325 of stock saved at list price.Both cuts together: ₹5.12 L of revenue no longer at risk, one scenario on late-or-low-rated orders (the card above); levers 1 and 2 are its parts.Read with care: delay and rating are not linked here, exposure is not lost revenue, and the value types of levers 1-4 are not additive.",
-        "fixed_size": 566
+        "text": "Levers and their assumptions (all data)\n1. Late deliveries -5 points: ₹2.64 L of revenue no longer at risk (low confidence).\n2. Low ratings -5 points: ₹2.31 L no longer at risk (low confidence).\n3. Shift 20% of App spend to Email: ₹67,456 more attributed revenue.\n4. Stock damage -0.5 points: ₹43,325 of stock saved at list price.\nBoth cuts together: ₹5.12 L of revenue no longer at risk, one scenario on late-or-low-rated orders (the card above); levers 1 and 2 are its parts.\nRead with care: delay and rating are not linked here, exposure is not lost revenue, and the value types of levers 1-4 are not additive.",
+        "fixed_size": 566,
+        "pt": 7
        }
       ],
-      "fixed_size": 260
+      "fixed_size": 242
      },
      {
       "type": "container",
       "direction": "horizontal",
       "children": [
        {
-        "type": "sheet",
-        "sheet": "P7 ftr_text",
-        "header": false,
-        "fixed_size": 580
+        "type": "text",
+        "text": "Blinkit sales (Kaggle, synthetic) · Mar 2023 to Nov 2024 · INR assumed · refreshed 28 Nov 2026",
+        "small": true,
+        "fixed_size": 454,
+        "pt": 8
        },
        {
         "type": "nav",
@@ -5741,10 +6548,10 @@
          ]
         ],
         "current": "7 Forecast",
-        "fixed_size": 700
+        "fixed_size": 826
        }
       ],
-      "fixed_size": 38
+      "fixed_size": 56
      }
     ]
    },
@@ -5828,6 +6635,9 @@
         "title": "Line value by month, ₹ lakh",
         "title_measure": null,
         "subtitle": "Full months only",
+        "title_pt": 10,
+        "sub_pt": 9,
+        "legend": null,
         "fixed_size": 640
        },
        {
@@ -5836,6 +6646,9 @@
         "title": "Orders by delivery status",
         "title_measure": null,
         "subtitle": "Orders containing this category",
+        "title_pt": 10,
+        "sub_pt": 9,
+        "legend": null,
         "fixed_size": 640
        }
       ],
@@ -5847,13 +6660,17 @@
       "title": "Top 8 products in the category",
       "title_measure": null,
       "subtitle": "By line value",
+      "title_pt": 10,
+      "sub_pt": 9,
+      "legend": null,
       "fixed_size": 306
      },
      {
-      "type": "sheet",
-      "sheet": "P8 ftr_text",
-      "header": false,
-      "fixed_size": 38
+      "type": "text",
+      "text": "Blinkit sales (Kaggle, synthetic) · Mar 2023 to Nov 2024 · INR assumed · refreshed 28 Nov 2026",
+      "small": true,
+      "fixed_size": 38,
+      "pt": 8
      }
     ]
    },
@@ -5937,6 +6754,9 @@
         "title": "ROAS by channel",
         "title_measure": null,
         "subtitle": "This campaign only",
+        "title_pt": 10,
+        "sub_pt": 9,
+        "legend": null,
         "fixed_size": 640
        },
        {
@@ -5945,6 +6765,9 @@
         "title": "ROAS by target audience",
         "title_measure": null,
         "subtitle": "This campaign only",
+        "title_pt": 10,
+        "sub_pt": 9,
+        "legend": null,
         "fixed_size": 640
        }
       ],
@@ -5956,13 +6779,26 @@
       "title": "Spend and attributed revenue by month, ₹ lakh",
       "title_measure": null,
       "subtitle": "Full months only; same unit and scale for both lines",
+      "title_pt": 10,
+      "sub_pt": 9,
+      "legend": [
+       [
+        "Spend",
+        "#0C831F"
+       ],
+       [
+        "Attributed revenue",
+        "#B98300"
+       ]
+      ],
       "fixed_size": 306
      },
      {
-      "type": "sheet",
-      "sheet": "P9 ftr_text",
-      "header": false,
-      "fixed_size": 38
+      "type": "text",
+      "text": "Blinkit sales (Kaggle, synthetic) · Mar 2023 to Nov 2024 · INR assumed · refreshed 28 Nov 2026",
+      "small": true,
+      "fixed_size": 38,
+      "pt": 8
      }
     ]
    },
@@ -6018,6 +6854,9 @@
       "title": "Line value by month, ₹ lakh",
       "title_measure": null,
       "subtitle": null,
+      "title_pt": 10,
+      "sub_pt": 9,
+      "legend": null,
       "fixed_size": 226
      }
     ]
@@ -6074,6 +6913,9 @@
       "title": "ROAS by month",
       "title_measure": null,
       "subtitle": null,
+      "title_pt": 10,
+      "sub_pt": 9,
+      "legend": null,
       "fixed_size": 226
      }
     ]
@@ -6095,7 +6937,6 @@
     "P8 card_orders",
     "P8 card_rating",
     "P8 col_cat_month",
-    "P8 ftr_text",
     "P8 hdr_title",
     "P8 tbl_products"
    ],
@@ -6117,7 +6958,6 @@
     "P8 card_orders",
     "P8 card_rating",
     "P8 col_cat_month",
-    "P8 ftr_text",
     "P8 hdr_title",
     "P8 tbl_products"
    ],
@@ -6139,7 +6979,6 @@
     "P8 card_orders",
     "P8 card_rating",
     "P8 col_cat_month",
-    "P8 ftr_text",
     "P8 hdr_title",
     "P8 tbl_products"
    ],
@@ -6161,7 +7000,6 @@
     "P9 card_mrev",
     "P9 card_roas",
     "P9 card_spend",
-    "P9 ftr_text",
     "P9 hdr_title",
     "P9 line_camp_month"
    ],
@@ -6206,5 +7044,8 @@
    "sheet": "P11 tip_line"
   }
  ],
- "notes": []
+ "notes": [
+  "experience/mx_sent: conditional colour of the table not migrated",
+  "forecast/line_forecast: band lines grey, not dashed"
+ ]
 }
